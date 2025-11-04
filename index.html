@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta todos los criterios de conformidad de las WCAG 2.2 (Web Content Accessibility Guidelines) de forma accesible y organizada.">
+  <meta name="keywords" content="WCAG, accesibilidad web, criterios de conformidad, W3C, accesibilidad">
+  <meta name="author" content="WCAG Criteria Browser">
+  
+  <title>WCAG 2.2 - Criterios de Conformidad</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+</head>
+<body>
+  <!-- Skip link para accesibilidad -->
+  <a href="#main-content" class="skip-link">Ir al contenido principal</a>
+  
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-content">
+      <h1 class="site-title">WCAG 2.2 - Criterios de Conformidad</h1>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#about">Acerca de</a></li>
+          <li>
+            <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">
+              WCAG 2.2 Oficial
+              <span class="sr-only">(se abre en nueva ventana)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Main content -->
+  <main id="main-content" class="main-content">
+    <!-- Search component -->
+    <div class="search-container" role="search">
+      <label for="search-input" class="search-label">
+        Buscar criterios WCAG 2.2
+      </label>
+      <input 
+        type="search" 
+        id="search-input" 
+        class="search-input"
+        placeholder="Ej: contraste, teclado, alternativas..."
+        aria-describedby="search-help"
+      />
+      <span id="search-help" class="sr-only">
+        Busca por título, definición o técnicas
+      </span>
+    </div>
+    
+    <!-- Filter component -->
+    <div class="filter-container" role="group" aria-labelledby="filter-legend">
+      <fieldset class="filter-fieldset">
+        <legend id="filter-legend">Filtrar por nivel de conformidad</legend>
+        
+        <div class="filter-options">
+          <label class="filter-option">
+            <input 
+              type="checkbox" 
+              name="level" 
+              value="A" 
+              checked
+              aria-describedby="level-a-desc"
+            />
+            <span class="filter-label">Nivel A</span>
+            <span id="level-a-desc" class="filter-count">(31 criterios)</span>
+          </label>
+          
+          <label class="filter-option">
+            <input 
+              type="checkbox" 
+              name="level" 
+              value="AA" 
+              checked
+              aria-describedby="level-aa-desc"
+            />
+            <span class="filter-label">Nivel AA</span>
+            <span id="level-aa-desc" class="filter-count">(24 criterios)</span>
+          </label>
+          
+          <label class="filter-option">
+            <input 
+              type="checkbox" 
+              name="level" 
+              value="AAA" 
+              checked
+              aria-describedby="level-aaa-desc"
+            />
+            <span class="filter-label">Nivel AAA</span>
+            <span id="level-aaa-desc" class="filter-count">(31 criterios)</span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+    
+    <!-- Results container -->
+    <div class="results-container">
+      <div class="results-header">
+        <h2 id="results-title">Resultados</h2>
+        <p class="results-count" aria-live="polite" aria-atomic="true">
+          Mostrando <strong>86</strong> criterios
+        </p>
+      </div>
+      
+      <div class="criteria-list" role="list" aria-labelledby="results-title">
+        <!-- Los criterios se renderizarán dinámicamente aquí -->
+      </div>
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-content">
+      <section id="about" class="about-section">
+        <h2>Acerca de este proyecto</h2>
+        <p>
+          Esta aplicación permite consultar de forma accesible todos los criterios de conformidad 
+          de las WCAG 2.2 (Web Content Accessibility Guidelines). Desarrollada siguiendo los 
+          estándares de accesibilidad nivel AA.
+        </p>
+        <p>
+          <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">
+            Referencia rápida WCAG 2.2
+            <span class="sr-only">(se abre en nueva ventana)</span>
+          </a>
+        </p>
+      </section>
+    </div>
+  </footer>
+  
+  <!-- Mensaje para JavaScript deshabilitado -->
+  <noscript>
+    <div class="noscript-message" role="alert">
+      <h2>JavaScript requerido</h2>
+      <p>
+        Esta aplicación requiere JavaScript para funcionar correctamente. 
+        Por favor, habilita JavaScript en tu navegador o consulta la 
+        <a href="https://www.w3.org/TR/WCAG22/">documentación oficial de WCAG 2.2</a>.
+      </p>
+    </div>
+  </noscript>
+  
+  <!-- JavaScript -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

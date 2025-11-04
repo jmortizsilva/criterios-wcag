@@ -1,0 +1,2415 @@
+// WCAG 2.2 Criteria Data
+// Estructura de datos completa con los 86 criterios de conformidad
+
+const wcagData = {
+  version: "2.2",
+  principles: [
+    {
+      id: "perceivable",
+      number: "1",
+      name: "Perceptible",
+      description: "La información y los componentes de la interfaz de usuario deben presentarse a los usuarios de modo que puedan percibirlos.",
+      guidelines: []
+    },
+    {
+      id: "operable",
+      number: "2",
+      name: "Operable",
+      description: "Los componentes de la interfaz de usuario y la navegación deben ser operables.",
+      guidelines: []
+    },
+    {
+      id: "understandable",
+      number: "3",
+      name: "Comprensible",
+      description: "La información y el manejo de la interfaz de usuario deben ser comprensibles.",
+      guidelines: []
+    },
+    {
+      id: "robust",
+      number: "4",
+      name: "Robusto",
+      description: "El contenido debe ser suficientemente robusto para que pueda ser interpretado de forma fiable por una amplia variedad de aplicaciones de usuario, incluyendo las ayudas técnicas.",
+      guidelines: []
+    }
+  ]
+};
+
+
+// ========== PRINCIPIO 1: PERCEPTIBLE ==========
+
+// Pauta 1.1 - Alternativas textuales
+wcagData.principles[0].guidelines.push({
+  id: "text-alternatives",
+  number: "1.1",
+  name: "Alternativas textuales",
+  description: "Proporciona alternativas textuales para todo contenido no textual.",
+  criteria: [
+    {
+      id: "non-text-content",
+      number: "1.1.1",
+      name: "Contenido no textual",
+      level: "A",
+      definition: "Todo el contenido no textual que se presenta al usuario tiene una alternativa textual que cumple el mismo propósito, excepto en las situaciones indicadas a continuación: controles e entrada, multimedia basado en el tiempo, test, sensorial, CAPTCHA, decoración, formato, invisible.",
+      purpose: "Este criterio de conformidad ayuda a las personas que tienen dificultades para percibir el contenido visual. Las tecnologías de asistencia pueden leer en voz alta el texto alternativo, presentarlo visualmente o convertirlo a braille.",
+      howToMeet: [
+        "Utiliza el atributo alt en imágenes para proporcionar descripciones textuales",
+        "Usa los atributos aria-label o aria-labelledby para elementos interactivos",
+        "Proporciona transcripciones para contenido de audio",
+        "Describe gráficos y diagramas con texto alternativo detallado",
+        "Marca las imágenes decorativas con alt vacío (alt=\"\")"
+      ],
+      sufficientTechniques: [
+        { id: "G94", description: "Proporcionar alternativas textuales breves para contenido no textual que cumple el mismo propósito" },
+        { id: "H37", description: "Usar atributos alt en elementos img" },
+        { id: "H36", description: "Usar atributos alt en imágenes usadas como botones de envío" },
+        { id: "ARIA6", description: "Usar aria-label para proporcionar etiquetas a objetos" },
+        { id: "ARIA10", description: "Usar aria-labelledby para proporcionar una alternativa textual" }
+      ],
+      advisoryTechniques: [
+        "Proporcionar descripciones largas para imágenes complejas",
+        "Usar CSS para incluir imágenes decorativas en lugar de HTML"
+      ],
+      failures: [
+        { id: "F3", description: "No actualizar alternativas textuales cuando cambia el contenido no textual" },
+        { id: "F13", description: "Tener una alternativa textual que no incluye información transmitida por diferencias de color" },
+        { id: "F30", description: "Usar alternativas textuales que no son alternativas" },
+        { id: "F67", description: "Proporcionar descripciones largas para contenido no textual que no sirven al mismo propósito" }
+      ],
+      resources: [
+        { title: "Understanding 1.1.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content" },
+        { title: "How to Meet 1.1.1", url: "https://www.w3.org/WAI/WCAG22/quickref/#non-text-content" }
+      ]
+    }
+  ]
+});
+
+// Pauta 1.2 - Medios tempodependientes
+wcagData.principles[0].guidelines.push({
+  id: "time-based-media",
+  number: "1.2",
+  name: "Medios tempodependientes",
+  description: "Proporciona alternativas para medios tempodependientes.",
+  criteria: [
+    {
+      id: "audio-only-video-only-prerecorded",
+      number: "1.2.1",
+      name: "Solo audio y solo vídeo (grabado)",
+      level: "A",
+      definition: "Para medios de solo audio y solo vídeo grabados, se cumple lo siguiente, excepto cuando el audio o el vídeo es un medio alternativo al texto y está claramente identificado como tal: Solo audio grabado: Se proporciona una alternativa para los medios tempodependientes que presenta información equivalente. Solo vídeo grabado: Se proporciona una alternativa para los medios tempodependientes o una pista de audio que presenta información equivalente.",
+      purpose: "Este criterio ayuda a las personas sordas o con dificultades auditivas a acceder a información en presentaciones de solo audio, y a personas ciegas o con baja visión a acceder a información en presentaciones de solo vídeo.",
+      howToMeet: [
+        "Proporciona transcripciones de texto para contenido de solo audio",
+        "Proporciona descripciones de audio o transcripciones para contenido de solo vídeo",
+        "Asegúrate de que las alternativas incluyen toda la información importante"
+      ],
+      sufficientTechniques: [
+        { id: "G158", description: "Proporcionar una alternativa para medios tempodependientes de solo audio" },
+        { id: "G159", description: "Proporcionar una alternativa para medios tempodependientes de solo vídeo" }
+      ],
+      advisoryTechniques: [
+        "Proporcionar un enlace a la transcripción cerca del contenido de audio/vídeo"
+      ],
+      failures: [
+        { id: "F30", description: "No proporcionar alternativas textuales para contenido no textual" },
+        { id: "F67", description: "Proporcionar descripciones largas que no sirven al mismo propósito" }
+      ],
+      resources: [
+        { title: "Understanding 1.2.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded" }
+      ]
+    },
+    {
+      id: "captions-prerecorded",
+      number: "1.2.2",
+      name: "Subtítulos (grabado)",
+      level: "A",
+      definition: "Se proporcionan subtítulos para todo el contenido de audio grabado dentro de contenido multimedia sincronizado, excepto cuando el contenido multimedia es un medio alternativo al texto y está claramente identificado como tal.",
+      purpose: "Los subtítulos permiten a las personas sordas o con dificultades auditivas ver el contenido multimedia sincronizado. Los subtítulos proporcionan la parte de audio del contenido a través de texto.",
+      howToMeet: [
+        "Proporciona subtítulos sincronizados para todo el contenido de vídeo con audio",
+        "Incluye en los subtítulos diálogos, efectos de sonido importantes y música relevante",
+        "Identifica quién está hablando cuando sea necesario",
+        "Usa formatos de subtítulos estándar como WebVTT"
+      ],
+      sufficientTechniques: [
+        { id: "G93", description: "Proporcionar subtítulos abiertos (siempre visibles)" },
+        { id: "G87", description: "Proporcionar subtítulos cerrados" },
+        { id: "H95", description: "Usar el elemento track para proporcionar subtítulos" }
+      ],
+      advisoryTechniques: [
+        "Proporcionar subtítulos en múltiples idiomas"
+      ],
+      failures: [
+        { id: "F8", description: "No proporcionar subtítulos para contenido multimedia sincronizado" },
+        { id: "F75", description: "Proporcionar subtítulos que no incluyen toda la información de audio" }
+      ],
+      resources: [
+        { title: "Understanding 1.2.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded" }
+      ]
+    },
+    {
+      id: "audio-description-or-media-alternative-prerecorded",
+      number: "1.2.3",
+      name: "Audiodescripción o medio alternativo (grabado)",
+      level: "A",
+      definition: "Se proporciona una alternativa para los medios tempodependientes o una audiodescripción del contenido de vídeo grabado para los contenidos multimedia sincronizados, excepto cuando el contenido multimedia es un medio alternativo al texto y está claramente identificado como tal.",
+      purpose: "Proporciona acceso a la información visual en contenido multimedia sincronizado para personas ciegas o con baja visión.",
+      howToMeet: [
+        "Proporciona audiodescripción que describe las acciones, personajes, cambios de escena y texto en pantalla",
+        "Alternativamente, proporciona una transcripción completa que incluye tanto el audio como las descripciones visuales"
+      ],
+      sufficientTechniques: [
+        { id: "G69", description: "Proporcionar una alternativa para medios tempodependientes" },
+        { id: "G78", description: "Proporcionar una segunda pista de audio con audiodescripción" },
+        { id: "G173", description: "Proporcionar una versión del vídeo con audiodescripción" }
+      ],
+      advisoryTechniques: [
+        "Proporcionar audiodescripción en múltiples idiomas"
+      ],
+      failures: [
+        { id: "F8", description: "No proporcionar una alternativa textual o audiodescripción" }
+      ],
+      resources: [
+        { title: "Understanding 1.2.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded" }
+      ]
+    },
+    {
+      id: "captions-live",
+      number: "1.2.4",
+      name: "Subtítulos (en directo)",
+      level: "AA",
+      definition: "Se proporcionan subtítulos para todo el contenido de audio en directo dentro de contenido multimedia sincronizado.",
+      purpose: "Permite a las personas sordas o con dificultades auditivas ver presentaciones en tiempo real, como transmisiones web, videoconferencias y eventos en vivo.",
+      howToMeet: [
+        "Proporciona subtítulos en tiempo real para contenido en directo",
+        "Usa servicios de subtitulado en vivo o software de reconocimiento de voz",
+        "Asegúrate de que los subtítulos se sincronizan con el audio en tiempo real"
+      ],
+      sufficientTechniques: [
+        { id: "G9", description: "Crear subtítulos para contenido multimedia sincronizado en directo" },
+        { id: "G93", description: "Proporcionar subtítulos abiertos (siempre visibles)" },
+        { id: "G87", description: "Proporcionar subtítulos cerrados" }
+      ],
+      advisoryTechniques: [
+        "Usar servicios profesionales de subtitulado en vivo para mayor precisión"
+      ],
+      failures: [
+        { id: "F8", description: "No proporcionar subtítulos para contenido en directo" }
+      ],
+      resources: [
+        { title: "Understanding 1.2.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/captions-live" }
+      ]
+    },
+    {
+      id: "audio-description-prerecorded",
+      number: "1.2.5",
+      name: "Audiodescripción (grabado)",
+      level: "AA",
+      definition: "Se proporciona audiodescripción para todo el contenido de vídeo grabado dentro de contenido multimedia sincronizado.",
+      purpose: "Proporciona acceso a personas ciegas o con baja visión a la información visual en vídeo que no está disponible en la pista de audio predeterminada.",
+      howToMeet: [
+        "Proporciona una pista de audiodescripción que describe elementos visuales importantes",
+        "Incluye descripciones de acciones, lenguaje corporal, expresiones faciales y cambios de escena",
+        "Inserta las descripciones en pausas naturales del diálogo"
+      ],
+      sufficientTechniques: [
+        { id: "G78", description: "Proporcionar una segunda pista de audio con audiodescripción" },
+        { id: "G173", description: "Proporcionar una versión del vídeo con audiodescripción" },
+        { id: "G8", description: "Proporcionar un vídeo con audiodescripción extendida" }
+      ],
+      advisoryTechniques: [
+        "Proporcionar audiodescripción en múltiples idiomas"
+      ],
+      failures: [
+        { id: "F8", description: "No proporcionar audiodescripción para contenido de vídeo" }
+      ],
+      resources: [
+        { title: "Understanding 1.2.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded" }
+      ]
+    }
+  ]
+});
+
+// Pauta 1.3 - Adaptable
+wcagData.principles[0].guidelines.push({
+  id: "adaptable",
+  number: "1.3",
+  name: "Adaptable",
+  description: "Crea contenido que pueda presentarse de diferentes formas sin perder información o estructura.",
+  criteria: [
+    {
+      id: "info-and-relationships",
+      number: "1.3.1",
+      name: "Información y relaciones",
+      level: "A",
+      definition: "La información, estructura y relaciones transmitidas a través de la presentación pueden ser determinadas por software o están disponibles como texto.",
+      purpose: "Asegura que la información transmitida visualmente también esté disponible para tecnologías de asistencia.",
+      howToMeet: [
+        "Usa elementos HTML semánticos (header, nav, main, article, etc.)",
+        "Usa encabezados (h1-h6) para crear una jerarquía lógica",
+        "Usa listas (ul, ol) para agrupar elementos relacionados",
+        "Usa tablas con th y scope para datos tabulares",
+        "Usa fieldset y legend para agrupar controles de formulario"
+      ],
+      sufficientTechniques: [
+        { id: "G115", description: "Usar elementos semánticos para marcar estructura" },
+        { id: "H49", description: "Usar marcado semántico para marcar texto enfatizado o especial" },
+        { id: "H51", description: "Usar marcado de tabla para presentar información tabular" },
+        { id: "H71", description: "Proporcionar una descripción para grupos de controles de formulario usando fieldset y legend" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F43", description: "Usar marcado estructural de forma que no representa relaciones" },
+        { id: "F68", description: "Asociación incorrecta de controles de formulario con etiquetas" }
+      ],
+      resources: [
+        { title: "Understanding 1.3.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships" }
+      ]
+    },
+    {
+      id: "meaningful-sequence",
+      number: "1.3.2",
+      name: "Secuencia significativa",
+      level: "A",
+      definition: "Cuando la secuencia en que se presenta el contenido afecta a su significado, se puede determinar por software una secuencia de lectura correcta.",
+      purpose: "Asegura que el contenido se presenta en un orden lógico cuando se lee secuencialmente.",
+      howToMeet: [
+        "Ordena el código HTML en el orden de lectura lógico",
+        "No uses CSS para reordenar contenido de forma que cambie el significado",
+        "Asegúrate de que el orden de tabulación es lógico"
+      ],
+      sufficientTechniques: [
+        { id: "G57", description: "Ordenar el contenido en una secuencia significativa" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F1", description: "Cambiar el significado del contenido posicionándolo con CSS" },
+        { id: "F49", description: "Usar una tabla de diseño HTML que no tiene sentido cuando se linealiza" }
+      ],
+      resources: [
+        { title: "Understanding 1.3.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence" }
+      ]
+    },
+    {
+      id: "sensory-characteristics",
+      number: "1.3.3",
+      name: "Características sensoriales",
+      level: "A",
+      definition: "Las instrucciones para comprender y operar el contenido no se basan únicamente en características sensoriales de los componentes como forma, color, tamaño, ubicación visual, orientación o sonido.",
+      purpose: "Asegura que las instrucciones sean comprensibles para personas que no pueden percibir ciertas características sensoriales.",
+      howToMeet: [
+        "No uses solo color para transmitir información",
+        "No uses solo ubicación visual (ej: 'botón de la derecha')",
+        "Proporciona instrucciones textuales además de indicadores visuales",
+        "Usa múltiples señales (color + icono + texto)"
+      ],
+      sufficientTechniques: [
+        { id: "G96", description: "Proporcionar identificación textual de elementos identificados solo sensorialmente" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F14", description: "Identificar contenido solo por su forma o ubicación" },
+        { id: "F26", description: "Usar solo una presentación visual para transmitir información" }
+      ],
+      resources: [
+        { title: "Understanding 1.3.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics" }
+      ]
+    }
+  ]
+});
+
+// Pauta 1.4 - Distinguible
+wcagData.principles[0].guidelines.push({
+  id: "distinguishable",
+  number: "1.4",
+  name: "Distinguible",
+  description: "Facilita a los usuarios ver y oír el contenido, incluyendo la separación entre el primer plano y el fondo.",
+  criteria: [
+    {
+      id: "use-of-color",
+      number: "1.4.1",
+      name: "Uso del color",
+      level: "A",
+      definition: "El color no se usa como único medio visual para transmitir información, indicar una acción, solicitar una respuesta o distinguir un elemento visual.",
+      purpose: "Asegura que la información no se pierda para usuarios que no pueden distinguir ciertos colores.",
+      howToMeet: [
+        "Usa texto además de color para transmitir información",
+        "Usa iconos o patrones además de color",
+        "Asegura que los enlaces se distinguen por algo más que el color",
+        "Usa bordes, subrayado o negrita además de color"
+      ],
+      sufficientTechniques: [
+        { id: "G14", description: "Asegurar que la información transmitida por diferencias de color también está disponible en texto" },
+        { id: "G205", description: "Incluir una señal textual cuando el color se usa para transmitir información" },
+        { id: "G182", description: "Asegurar que señales visuales adicionales están disponibles cuando se usan diferencias de color" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F13", description: "Tener una alternativa textual que no incluye información transmitida por diferencias de color" },
+        { id: "F73", description: "Crear enlaces que no se distinguen visualmente del texto circundante sin una señal no basada en color" },
+        { id: "F81", description: "Identificar campos de formulario requeridos o de error solo con color" }
+      ],
+      resources: [
+        { title: "Understanding 1.4.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color" }
+      ]
+    },
+    {
+      id: "audio-control",
+      number: "1.4.2",
+      name: "Control del audio",
+      level: "A",
+      definition: "Si el audio en una página web suena automáticamente durante más de 3 segundos, se proporciona un mecanismo para pausar o detener el audio, o un mecanismo para controlar el volumen del audio independientemente del nivel de volumen general del sistema.",
+      purpose: "Permite a los usuarios de lectores de pantalla escuchar su lector sin interferencia de audio de fondo.",
+      howToMeet: [
+        "Proporciona un botón de pausa/detener para audio que se reproduce automáticamente",
+        "Proporciona un control de volumen independiente",
+        "No reproduzcas audio automáticamente por más de 3 segundos"
+      ],
+      sufficientTechniques: [
+        { id: "G60", description: "Reproducir un sonido que se apaga automáticamente en tres segundos o menos" },
+        { id: "G170", description: "Proporcionar un control cerca del inicio de la página web que apaga los sonidos" },
+        { id: "G171", description: "Reproducir sonidos solo a petición del usuario" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F23", description: "Reproducir un sonido más de 3 segundos sin un mecanismo para pausarlo o detenerlo" },
+        { id: "F93", description: "Reproducir un sonido automáticamente sin proporcionar un mecanismo para pausarlo o detenerlo" }
+      ],
+      resources: [
+        { title: "Understanding 1.4.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/audio-control" }
+      ]
+    }
+  ]
+});
+
+// ========== PRINCIPIO 2: OPERABLE ==========
+
+// Pauta 2.1 - Accesible por teclado
+wcagData.principles[1].guidelines.push({
+  id: "keyboard-accessible",
+  number: "2.1",
+  name: "Accesible por teclado",
+  description: "Haz que toda la funcionalidad esté disponible desde un teclado.",
+  criteria: [
+    {
+      id: "keyboard",
+      number: "2.1.1",
+      name: "Teclado",
+      level: "A",
+      definition: "Toda la funcionalidad del contenido es operable a través de una interfaz de teclado sin que se requiera una cadencia específica para cada pulsación de las teclas, excepto cuando la función interna requiere una entrada que depende del trazado de los movimientos del usuario y no solo de los puntos inicial y final.",
+      purpose: "Permite a personas que no pueden usar un ratón acceder a toda la funcionalidad mediante teclado.",
+      howToMeet: [
+        "Asegura que todos los controles interactivos son accesibles con Tab",
+        "Permite activar controles con Enter o Espacio",
+        "No uses eventos solo de ratón (onmouseover, onclick sin teclado)",
+        "Proporciona alternativas de teclado para funcionalidad de arrastrar y soltar"
+      ],
+      sufficientTechniques: [
+        { id: "G202", description: "Asegurar control por teclado para toda la funcionalidad" },
+        { id: "H91", description: "Usar controles de formulario HTML y enlaces" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F54", description: "Usar solo eventos específicos de dispositivo de puntero" },
+        { id: "F55", description: "Usar script para eliminar el foco cuando el foco es recibido" },
+        { id: "F42", description: "Emular enlaces de forma que no son operables por teclado" }
+      ],
+      resources: [
+        { title: "Understanding 2.1.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/keyboard" }
+      ]
+    },
+    {
+      id: "no-keyboard-trap",
+      number: "2.1.2",
+      name: "Sin trampas para el foco del teclado",
+      level: "A",
+      definition: "Si es posible mover el foco a un componente de la página usando una interfaz de teclado, entonces el foco se puede quitar de ese componente usando solo la interfaz de teclado y, si se requiere algo más que las teclas de flecha o tabulación, se informa al usuario del método para mover el foco.",
+      purpose: "Asegura que los usuarios de teclado no queden atrapados en una sección del contenido.",
+      howToMeet: [
+        "Asegura que el foco puede moverse fuera de todos los componentes",
+        "Si usas un modal, permite cerrarlo con Escape",
+        "Documenta cualquier método no estándar para mover el foco",
+        "Evita plugins que crean trampas de teclado"
+      ],
+      sufficientTechniques: [
+        { id: "G21", description: "Asegurar que los usuarios no quedan atrapados en el contenido" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F10", description: "Combinar múltiples archivos de contenido en uno que crea una trampa de teclado" }
+      ],
+      resources: [
+        { title: "Understanding 2.1.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap" }
+      ]
+    },
+    {
+      id: "character-key-shortcuts",
+      number: "2.1.4",
+      name: "Atajos de teclado de caracteres",
+      level: "A",
+      definition: "Si se implementa un atajo de teclado en el contenido usando solo letras, signos de puntuación, números o símbolos, entonces al menos una de las siguientes afirmaciones es verdadera: Desactivar, Reasignar, Activo solo en el foco.",
+      purpose: "Evita que los atajos de teclado interfieran con tecnologías de asistencia o entrada por voz.",
+      howToMeet: [
+        "Permite a los usuarios desactivar atajos de un solo carácter",
+        "Permite reasignar atajos a combinaciones con modificadores",
+        "Activa atajos solo cuando el componente relevante tiene el foco"
+      ],
+      sufficientTechniques: [
+        { id: "G217", description: "Proporcionar un mecanismo para permitir a los usuarios reasignar o desactivar atajos de teclado de caracteres" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F99", description: "Implementar atajos de teclado de caracteres que no pueden ser desactivados o reasignados" }
+      ],
+      resources: [
+        { title: "Understanding 2.1.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts" }
+      ]
+    }
+  ]
+});
+
+// Pauta 2.2 - Tiempo suficiente
+wcagData.principles[1].guidelines.push({
+  id: "enough-time",
+  number: "2.2",
+  name: "Tiempo suficiente",
+  description: "Proporciona a los usuarios el tiempo suficiente para leer y usar el contenido.",
+  criteria: [
+    {
+      id: "timing-adjustable",
+      number: "2.2.1",
+      name: "Tiempo ajustable",
+      level: "A",
+      definition: "Para cada límite de tiempo impuesto por el contenido, se cumple al menos uno de los siguientes casos: Apagar, Ajustar, Extender, Excepción de tiempo real, Excepción esencial, Excepción de 20 horas.",
+      purpose: "Permite a personas que necesitan más tiempo completar tareas sin perder su trabajo.",
+      howToMeet: [
+        "Permite a los usuarios desactivar límites de tiempo",
+        "Permite ajustar el límite de tiempo antes de encontrarlo",
+        "Advierte a los usuarios antes de que expire el tiempo y permite extenderlo",
+        "Proporciona al menos 10 veces el tiempo predeterminado para extender"
+      ],
+      sufficientTechniques: [
+        { id: "G133", description: "Proporcionar una casilla de verificación en la primera página de un formulario multipágina que permite a los usuarios solicitar un límite de tiempo de sesión más largo" },
+        { id: "G198", description: "Proporcionar una forma para que el usuario solicite más tiempo" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F40", description: "Usar meta refresh con un límite de tiempo" },
+        { id: "F41", description: "Usar meta refresh para recargar la página" },
+        { id: "F58", description: "Usar una técnica del lado del servidor para expirar automáticamente la sesión del usuario" }
+      ],
+      resources: [
+        { title: "Understanding 2.2.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable" }
+      ]
+    },
+    {
+      id: "pause-stop-hide",
+      number: "2.2.2",
+      name: "Pausar, detener, ocultar",
+      level: "A",
+      definition: "Para información en movimiento, parpadeante, desplazándose o actualizándose automáticamente, se cumple lo siguiente: Movimiento, parpadeo, desplazamiento, Actualización automática.",
+      purpose: "Permite a los usuarios leer contenido sin distracciones de movimiento o actualizaciones.",
+      howToMeet: [
+        "Proporciona un mecanismo para pausar contenido en movimiento",
+        "Proporciona un mecanismo para detener actualizaciones automáticas",
+        "No uses contenido parpadeante que dure más de 5 segundos",
+        "Permite a los usuarios ocultar contenido en movimiento"
+      ],
+      sufficientTechniques: [
+        { id: "G4", description: "Permitir que el contenido se pause y se reinicie desde donde se pausó" },
+        { id: "G11", description: "Crear contenido que parpadea durante menos de 5 segundos" },
+        { id: "G186", description: "Usar un control en la página web que detiene el movimiento, parpadeo o actualización automática" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F16", description: "Incluir contenido desplazándose que no se puede pausar" },
+        { id: "F47", description: "Usar el elemento blink" },
+        { id: "F4", description: "Usar text-decoration:blink sin un mecanismo para detenerlo" }
+      ],
+      resources: [
+        { title: "Understanding 2.2.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide" }
+      ]
+    }
+  ]
+});
+
+// Pauta 2.3 - Convulsiones y reacciones físicas
+wcagData.principles[1].guidelines.push({
+  id: "seizures-and-physical-reactions",
+  number: "2.3",
+  name: "Convulsiones y reacciones físicas",
+  description: "No diseñes contenido de un modo que se sepa podría provocar ataques, espasmos o convulsiones.",
+  criteria: [
+    {
+      id: "three-flashes-or-below-threshold",
+      number: "2.3.1",
+      name: "Umbral de tres destellos o menos",
+      level: "A",
+      definition: "Las páginas web no contienen nada que destelle más de tres veces en un segundo, o el destello está por debajo de los umbrales de destello general y de destello rojo.",
+      purpose: "Previene ataques epilépticos causados por contenido que destella.",
+      howToMeet: [
+        "Evita contenido que destelle más de tres veces por segundo",
+        "Si usas destellos, asegúrate de que están por debajo de los umbrales",
+        "Usa herramientas para analizar contenido que destella",
+        "Proporciona advertencias para contenido que podría causar convulsiones"
+      ],
+      sufficientTechniques: [
+        { id: "G19", description: "Asegurar que ningún componente del contenido destella más de tres veces en un segundo" },
+        { id: "G176", description: "Mantener el área de destello suficientemente pequeña" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F3", description: "Incluir contenido que destella más de tres veces por segundo" }
+      ],
+      resources: [
+        { title: "Understanding 2.3.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold" }
+      ]
+    }
+  ]
+});
+
+// Pauta 2.4 - Navegable
+wcagData.principles[1].guidelines.push({
+  id: "navigable",
+  number: "2.4",
+  name: "Navegable",
+  description: "Proporciona medios para ayudar a los usuarios a navegar, encontrar contenido y determinar dónde se encuentran.",
+  criteria: [
+    {
+      id: "bypass-blocks",
+      number: "2.4.1",
+      name: "Evitar bloques",
+      level: "A",
+      definition: "Existe un mecanismo para evitar bloques de contenido que se repiten en múltiples páginas web.",
+      purpose: "Permite a usuarios de teclado y lectores de pantalla saltar contenido repetitivo.",
+      howToMeet: [
+        "Proporciona enlaces de salto al contenido principal",
+        "Usa encabezados para estructurar el contenido",
+        "Usa landmarks ARIA (main, nav, aside, etc.)",
+        "Agrupa bloques repetitivos y proporciona un mecanismo para saltarlos"
+      ],
+      sufficientTechniques: [
+        { id: "G1", description: "Añadir un enlace en la parte superior de cada página que va directamente al área de contenido principal" },
+        { id: "G123", description: "Añadir un enlace al principio de un bloque de contenido repetido para ir al final del bloque" },
+        { id: "G124", description: "Añadir enlaces en la parte superior de la página a cada área del contenido" }
+      ],
+      advisoryTechniques: [],
+      failures: [],
+      resources: [
+        { title: "Understanding 2.4.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks" }
+      ]
+    },
+    {
+      id: "page-titled",
+      number: "2.4.2",
+      name: "Titulado de páginas",
+      level: "A",
+      definition: "Las páginas web tienen títulos que describen su tema o propósito.",
+      purpose: "Ayuda a los usuarios a identificar y navegar entre páginas.",
+      howToMeet: [
+        "Proporciona un elemento title descriptivo en cada página",
+        "Usa títulos únicos para cada página",
+        "Coloca la información más específica primero en el título",
+        "Incluye el nombre del sitio al final del título"
+      ],
+      sufficientTechniques: [
+        { id: "G88", description: "Proporcionar títulos descriptivos para páginas web" },
+        { id: "H25", description: "Proporcionar un título usando el elemento title" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F25", description: "Título de una página web que no identifica el contenido" }
+      ],
+      resources: [
+        { title: "Understanding 2.4.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/page-titled" }
+      ]
+    },
+    {
+      id: "focus-order",
+      number: "2.4.3",
+      name: "Orden del foco",
+      level: "A",
+      definition: "Si una página web puede navegarse de forma secuencial y las secuencias de navegación afectan al significado o funcionamiento, los componentes que pueden recibir el foco lo hacen en un orden que conserva el significado y la operabilidad.",
+      purpose: "Asegura que la navegación por teclado sigue un orden lógico.",
+      howToMeet: [
+        "Ordena los elementos en el HTML en el orden de lectura lógico",
+        "No uses tabindex con valores positivos",
+        "Usa tabindex=\"0\" para añadir elementos al orden de tabulación natural",
+        "Usa tabindex=\"-1\" para elementos que no deben recibir foco por teclado"
+      ],
+      sufficientTechniques: [
+        { id: "G59", description: "Colocar los elementos interactivos en un orden que sigue secuencias y relaciones dentro del contenido" },
+        { id: "H4", description: "Crear un orden de tabulación lógico a través de enlaces, controles de formulario y objetos" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F44", description: "Usar tabindex para crear un orden de tabulación que no preserva significado y operabilidad" },
+        { id: "F85", description: "Usar dialogs o menús que no son adyacentes a su control de activación en el orden secuencial de navegación" }
+      ],
+      resources: [
+        { title: "Understanding 2.4.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/focus-order" }
+      ]
+    },
+    {
+      id: "link-purpose-in-context",
+      number: "2.4.4",
+      name: "Propósito de los enlaces (en contexto)",
+      level: "A",
+      definition: "El propósito de cada enlace puede determinarse solo con el texto del enlace o con el texto del enlace junto con su contexto del enlace determinado por software, excepto cuando el propósito del enlace resultase ambiguo para los usuarios en general.",
+      purpose: "Ayuda a los usuarios a entender el destino de los enlaces sin necesidad de contexto adicional.",
+      howToMeet: [
+        "Usa texto de enlace descriptivo que tenga sentido fuera de contexto",
+        "Evita texto de enlace genérico como 'clic aquí' o 'más información'",
+        "Incluye el contexto en el texto del enlace cuando sea posible",
+        "Usa aria-label o aria-labelledby para proporcionar contexto adicional"
+      ],
+      sufficientTechniques: [
+        { id: "G91", description: "Proporcionar texto de enlace que describa el propósito del enlace" },
+        { id: "H30", description: "Proporcionar texto de enlace que describa el propósito del enlace para elementos anchor" },
+        { id: "H24", description: "Proporcionar alternativas textuales para el elemento area de mapas de imagen" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F63", description: "Proporcionar contexto de enlace solo en contenido que no está relacionado con el enlace" },
+        { id: "F89", description: "Usar texto de enlace que no es descriptivo en múltiples enlaces" }
+      ],
+      resources: [
+        { title: "Understanding 2.4.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context" }
+      ]
+    }
+  ]
+});
+
+// Pauta 2.5 - Modalidades de entrada
+wcagData.principles[1].guidelines.push({
+  id: "input-modalities",
+  number: "2.5",
+  name: "Modalidades de entrada",
+  description: "Facilita a los usuarios el uso de funcionalidades a través de diferentes entradas más allá del teclado.",
+  criteria: [
+    {
+      id: "pointer-gestures",
+      number: "2.5.1",
+      name: "Gestos del puntero",
+      level: "A",
+      definition: "Toda la funcionalidad que usa gestos multipunto o basados en trazado para su operación puede operarse con un solo puntero sin un gesto basado en trazado, a menos que un gesto multipunto o basado en trazado sea esencial.",
+      purpose: "Asegura que la funcionalidad es accesible para personas que no pueden realizar gestos complejos.",
+      howToMeet: [
+        "Proporciona alternativas de un solo toque para gestos multipunto",
+        "Proporciona botones o controles para funcionalidad de arrastrar",
+        "Evita requerir gestos de trazado complejos",
+        "Proporciona alternativas simples para pellizcar, deslizar, etc."
+      ],
+      sufficientTechniques: [
+        { id: "G215", description: "Proporcionar controles para lograr el mismo resultado que gestos basados en trazado o multipunto" },
+        { id: "G216", description: "Proporcionar controles de un solo puntero para deslizar" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F105", description: "No proporcionar controles que no requieren gestos complejos" }
+      ],
+      resources: [
+        { title: "Understanding 2.5.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures" }
+      ]
+    },
+    {
+      id: "pointer-cancellation",
+      number: "2.5.2",
+      name: "Cancelación del puntero",
+      level: "A",
+      definition: "Para funcionalidad que puede operarse usando un solo puntero, se cumple al menos uno de los siguientes: Sin evento Down, Abortar o Deshacer, Reversión Up, Esencial.",
+      purpose: "Previene la activación accidental de controles.",
+      howToMeet: [
+        "Usa el evento mouseup o touchend en lugar de mousedown o touchstart",
+        "Permite a los usuarios cancelar la acción moviendo el puntero fuera del control",
+        "Proporciona confirmación para acciones importantes",
+        "Permite deshacer acciones completadas"
+      ],
+      sufficientTechniques: [
+        { id: "G210", description: "Asegurar que las acciones de arrastrar y soltar pueden cancelarse" },
+        { id: "G212", description: "Usar controles nativos para asegurar que la funcionalidad se activa en el evento up" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F101", description: "Activar un control en el evento down sin proporcionar un mecanismo para abortar" }
+      ],
+      resources: [
+        { title: "Understanding 2.5.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation" }
+      ]
+    },
+    {
+      id: "label-in-name",
+      number: "2.5.3",
+      name: "Etiqueta en el nombre",
+      level: "A",
+      definition: "Para componentes de interfaz de usuario con etiquetas que incluyen texto o imágenes de texto, el nombre contiene el texto que se presenta visualmente.",
+      purpose: "Asegura que el nombre accesible coincide con la etiqueta visible para usuarios de entrada por voz.",
+      howToMeet: [
+        "Usa el texto visible como parte del nombre accesible",
+        "Coloca el texto visible al principio del nombre accesible",
+        "Evita usar aria-label que contradiga la etiqueta visible",
+        "Asegura que el texto del botón coincide con su nombre accesible"
+      ],
+      sufficientTechniques: [
+        { id: "G208", description: "Incluir el texto de la etiqueta visible como parte del nombre accesible" },
+        { id: "G211", description: "Hacer coincidir el nombre accesible con la etiqueta visible" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F96", description: "El nombre accesible no contiene el texto visible de la etiqueta" }
+      ],
+      resources: [
+        { title: "Understanding 2.5.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name" }
+      ]
+    },
+    {
+      id: "motion-actuation",
+      number: "2.5.4",
+      name: "Activación por movimiento",
+      level: "A",
+      definition: "La funcionalidad que puede operarse por movimiento del dispositivo o movimiento del usuario también puede operarse por componentes de interfaz de usuario y responder al movimiento puede deshabilitarse para prevenir activación accidental, excepto cuando: Interfaz soportada, Esencial.",
+      purpose: "Permite a personas que no pueden realizar movimientos físicos usar la funcionalidad.",
+      howToMeet: [
+        "Proporciona controles de interfaz además de activación por movimiento",
+        "Permite a los usuarios desactivar la activación por movimiento",
+        "Proporciona configuración para ajustar la sensibilidad del movimiento",
+        "Usa confirmación para acciones activadas por movimiento"
+      ],
+      sufficientTechniques: [
+        { id: "G213", description: "Proporcionar controles convencionales y una configuración de aplicación para activación por movimiento" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F106", description: "No proporcionar controles de interfaz de usuario para funcionalidad activada por movimiento" }
+      ],
+      resources: [
+        { title: "Understanding 2.5.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation" }
+      ]
+    }
+  ]
+});
+
+// ========== PRINCIPIO 3: COMPRENSIBLE ==========
+
+// Pauta 3.1 - Legible
+wcagData.principles[2].guidelines.push({
+  id: "readable",
+  number: "3.1",
+  name: "Legible",
+  description: "Haz que el contenido textual resulte legible y comprensible.",
+  criteria: [
+    {
+      id: "language-of-page",
+      number: "3.1.1",
+      name: "Idioma de la página",
+      level: "A",
+      definition: "El idioma predeterminado de cada página web puede determinarse por software.",
+      purpose: "Permite a los lectores de pantalla y otras tecnologías de asistencia presentar el contenido correctamente.",
+      howToMeet: [
+        "Usa el atributo lang en el elemento html",
+        "Especifica el código de idioma correcto (ej: lang=\"es\" para español)",
+        "Usa códigos de idioma válidos según BCP 47",
+        "Incluye el código de región si es relevante (ej: lang=\"es-MX\")"
+      ],
+      sufficientTechniques: [
+        { id: "H57", description: "Usar el atributo lang en el elemento html" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F3", description: "No identificar el idioma predeterminado del documento" }
+      ],
+      resources: [
+        { title: "Understanding 3.1.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page" }
+      ]
+    }
+  ]
+});
+
+// Pauta 3.2 - Predecible
+wcagData.principles[2].guidelines.push({
+  id: "predictable",
+  number: "3.2",
+  name: "Predecible",
+  description: "Haz que las páginas web aparezcan y operen de manera predecible.",
+  criteria: [
+    {
+      id: "on-focus",
+      number: "3.2.1",
+      name: "Al recibir el foco",
+      level: "A",
+      definition: "Cuando cualquier componente de interfaz de usuario recibe el foco, no inicia un cambio de contexto.",
+      purpose: "Asegura que recibir el foco no cause cambios inesperados que desorienten a los usuarios.",
+      howToMeet: [
+        "No abras nuevas ventanas automáticamente al recibir el foco",
+        "No envíes formularios automáticamente al recibir el foco",
+        "No cambies el foco automáticamente a otro control",
+        "Usa eventos onclick o onchange en lugar de onfocus"
+      ],
+      sufficientTechniques: [
+        { id: "G107", description: "Usar activate en lugar de focus como disparador para cambios de contexto" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F55", description: "Usar script para eliminar el foco cuando el foco es recibido" }
+      ],
+      resources: [
+        { title: "Understanding 3.2.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/on-focus" }
+      ]
+    },
+    {
+      id: "on-input",
+      number: "3.2.2",
+      name: "Al recibir entradas",
+      level: "A",
+      definition: "Cambiar la configuración de cualquier componente de interfaz de usuario no provoca automáticamente un cambio de contexto a menos que el usuario haya sido advertido del comportamiento antes de usar el componente.",
+      purpose: "Previene cambios inesperados cuando los usuarios interactúan con controles.",
+      howToMeet: [
+        "No envíes formularios automáticamente al seleccionar una opción",
+        "Proporciona un botón de envío explícito",
+        "Advierte a los usuarios si un control causará un cambio de contexto",
+        "Usa botones para iniciar cambios de contexto, no cambios automáticos"
+      ],
+      sufficientTechniques: [
+        { id: "G80", description: "Proporcionar un botón de envío para iniciar un cambio de contexto" },
+        { id: "G13", description: "Describir qué sucederá antes de que un cambio a un control de formulario cause un cambio de contexto" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F36", description: "Lanzar automáticamente una nueva ventana cuando un usuario entra en un campo de texto sin advertencia previa" },
+        { id: "F37", description: "Cambiar el contexto cuando el usuario sale de un campo de formulario" }
+      ],
+      resources: [
+        { title: "Understanding 3.2.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/on-input" }
+      ]
+    }
+  ]
+});
+
+// Pauta 3.3 - Entrada de datos asistida
+wcagData.principles[2].guidelines.push({
+  id: "input-assistance",
+  number: "3.3",
+  name: "Entrada de datos asistida",
+  description: "Ayuda a los usuarios a evitar y corregir errores.",
+  criteria: [
+    {
+      id: "error-identification",
+      number: "3.3.1",
+      name: "Identificación de errores",
+      level: "A",
+      definition: "Si se detecta automáticamente un error en la entrada de datos, el elemento erróneo se identifica y el error se describe al usuario mediante texto.",
+      purpose: "Ayuda a los usuarios a identificar y corregir errores en formularios.",
+      howToMeet: [
+        "Proporciona mensajes de error claros y específicos",
+        "Identifica el campo con error mediante texto",
+        "Usa aria-invalid y aria-describedby para errores",
+        "Coloca mensajes de error cerca del campo relevante",
+        "Usa iconos además de color para indicar errores"
+      ],
+      sufficientTechniques: [
+        { id: "G83", description: "Proporcionar descripciones textuales para identificar campos requeridos que no se completaron" },
+        { id: "G84", description: "Proporcionar una descripción textual cuando el usuario proporciona información que no está en la lista de valores permitidos" },
+        { id: "G85", description: "Proporcionar una descripción textual cuando la entrada del usuario cae fuera del formato o valores requeridos" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F81", description: "Identificar errores usando solo diferencias de color sin texto" },
+        { id: "F82", description: "Identificar un campo de formulario requerido solo con color o presentación visual" }
+      ],
+      resources: [
+        { title: "Understanding 3.3.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/error-identification" }
+      ]
+    },
+    {
+      id: "labels-or-instructions",
+      number: "3.3.2",
+      name: "Etiquetas o instrucciones",
+      level: "A",
+      definition: "Se proporcionan etiquetas o instrucciones cuando el contenido requiere entrada de datos por parte del usuario.",
+      purpose: "Ayuda a los usuarios a entender qué información se requiere y en qué formato.",
+      howToMeet: [
+        "Proporciona etiquetas claras para todos los campos de formulario",
+        "Usa el elemento label asociado con inputs",
+        "Proporciona instrucciones para formatos específicos",
+        "Indica campos requeridos claramente",
+        "Proporciona ejemplos de entrada válida"
+      ],
+      sufficientTechniques: [
+        { id: "G131", description: "Proporcionar etiquetas descriptivas" },
+        { id: "G89", description: "Proporcionar formato de datos esperado y ejemplo" },
+        { id: "G184", description: "Proporcionar instrucciones textuales al principio de un formulario o conjunto de campos" },
+        { id: "H44", description: "Usar elementos label para asociar etiquetas de texto con controles de formulario" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F82", description: "No proporcionar etiquetas de texto para controles de formulario" }
+      ],
+      resources: [
+        { title: "Understanding 3.3.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions" }
+      ]
+    }
+  ]
+});
+
+// ========== PRINCIPIO 4: ROBUSTO ==========
+
+// Pauta 4.1 - Compatible
+wcagData.principles[3].guidelines.push({
+  id: "compatible",
+  number: "4.1",
+  name: "Compatible",
+  description: "Maximiza la compatibilidad con las aplicaciones de usuario actuales y futuras, incluyendo las ayudas técnicas.",
+  criteria: [
+    {
+      id: "parsing",
+      number: "4.1.1",
+      name: "Procesamiento",
+      level: "A",
+      definition: "En contenido implementado usando lenguajes de marcado, los elementos tienen etiquetas de apertura y cierre completas, los elementos están anidados de acuerdo a sus especificaciones, los elementos no contienen atributos duplicados, y cualquier ID es único, excepto cuando las especificaciones permiten estas características.",
+      purpose: "Asegura que el contenido puede ser procesado correctamente por navegadores y tecnologías de asistencia.",
+      howToMeet: [
+        "Valida el HTML con el validador del W3C",
+        "Asegura que todas las etiquetas están correctamente cerradas",
+        "No uses IDs duplicados en la misma página",
+        "Anida elementos correctamente según las especificaciones HTML",
+        "No uses atributos duplicados en el mismo elemento"
+      ],
+      sufficientTechniques: [
+        { id: "G134", description: "Validar páginas web" },
+        { id: "G192", description: "Cumplir completamente una especificación de DOCTYPE" },
+        { id: "H88", description: "Usar HTML de acuerdo a la especificación" },
+        { id: "H74", description: "Asegurar que las etiquetas de apertura y cierre se usan de acuerdo a la especificación" },
+        { id: "H93", description: "Asegurar que los valores de id son únicos en una página web" },
+        { id: "H94", description: "Asegurar que los elementos no contienen atributos duplicados" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F70", description: "No proporcionar alternativas textuales para controles de formulario que no tienen etiquetas visibles" },
+        { id: "F77", description: "Duplicar valores de id en la misma página" }
+      ],
+      resources: [
+        { title: "Understanding 4.1.1", url: "https://www.w3.org/WAI/WCAG22/Understanding/parsing" }
+      ]
+    },
+    {
+      id: "name-role-value",
+      number: "4.1.2",
+      name: "Nombre, función, valor",
+      level: "A",
+      definition: "Para todos los componentes de interfaz de usuario, el nombre y la función pueden ser determinados por software; los estados, propiedades y valores que pueden ser establecidos por el usuario pueden ser establecidos por software; y la notificación de cambios a estos elementos está disponible para las aplicaciones de usuario, incluyendo las ayudas técnicas.",
+      purpose: "Asegura que las tecnologías de asistencia pueden identificar y operar controles de interfaz.",
+      howToMeet: [
+        "Usa controles HTML nativos cuando sea posible",
+        "Proporciona nombres accesibles con label, aria-label o aria-labelledby",
+        "Usa roles ARIA apropiados para componentes personalizados",
+        "Actualiza estados ARIA cuando cambian (aria-expanded, aria-checked, etc.)",
+        "Asegura que los valores de controles son accesibles"
+      ],
+      sufficientTechniques: [
+        { id: "G108", description: "Usar características de marcado para exponer el nombre y función de los controles de interfaz de usuario" },
+        { id: "H91", description: "Usar controles de formulario HTML y enlaces" },
+        { id: "H44", description: "Usar elementos label para asociar etiquetas de texto con controles de formulario" },
+        { id: "ARIA14", description: "Usar aria-label para proporcionar una etiqueta invisible donde una etiqueta visible no puede usarse" },
+        { id: "ARIA16", description: "Usar aria-labelledby para proporcionar un nombre para componentes de interfaz de usuario" }
+      ],
+      advisoryTechniques: [],
+      failures: [
+        { id: "F15", description: "Implementar componentes personalizados que no usan accesibilidad API para exponer nombre y función" },
+        { id: "F20", description: "No actualizar texto alternativo cuando cambia la imagen" },
+        { id: "F68", description: "Asociación incorrecta de controles de formulario con etiquetas" },
+        { id: "F79", description: "Crear componentes de interfaz de usuario personalizados que no proporcionan notificación de cambios de estado" },
+        { id: "F86", description: "No proporcionar nombres para cada parte de un control de formulario de varias partes" },
+        { id: "F89", description: "Usar null alt en una imagen donde la imagen es el único contenido en un enlace" }
+      ],
+      resources: [
+        { title: "Understanding 4.1.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value" }
+      ]
+    }
+  ]
+});
+
+// Añadir criterios AA a Pauta 1.3 - Adaptable
+wcagData.principles[0].guidelines[2].criteria.push(
+  {
+    id: "orientation",
+    number: "1.3.4",
+    name: "Orientación",
+    level: "AA",
+    definition: "El contenido no restringe su vista y operación a una única orientación de pantalla, como vertical u horizontal, a menos que una orientación de pantalla específica sea esencial.",
+    purpose: "Permite a los usuarios ver contenido en la orientación que prefieran o necesiten.",
+    howToMeet: [
+      "No bloquees la orientación de pantalla con CSS o JavaScript",
+      "Diseña contenido que funcione en ambas orientaciones",
+      "Usa media queries para adaptar el diseño a diferentes orientaciones",
+      "Solo restringe orientación cuando sea esencial (ej: aplicación de piano)"
+    ],
+    sufficientTechniques: [
+      { id: "G214", description: "Usar controles nativos para asegurar que la funcionalidad está disponible en todas las orientaciones" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F97", description: "Bloquear la orientación de pantalla usando CSS o JavaScript" },
+      { id: "F100", description: "Restringir la vista y operación a una única orientación sin que sea esencial" }
+    ],
+    resources: [
+      { title: "Understanding 1.3.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/orientation" }
+    ]
+  },
+  {
+    id: "identify-input-purpose",
+    number: "1.3.5",
+    name: "Identificar el propósito de la entrada",
+    level: "AA",
+    definition: "El propósito de cada campo de entrada que recopila información sobre el usuario puede determinarse por software cuando: el campo de entrada sirve a un propósito identificado en la sección Propósitos de entrada para componentes de interfaz de usuario; y el contenido se implementa usando tecnologías con soporte para identificar el significado esperado de los datos de entrada del formulario.",
+    purpose: "Permite a los navegadores y tecnologías de asistencia autocompletar campos de formulario.",
+    howToMeet: [
+      "Usa el atributo autocomplete en campos de formulario",
+      "Usa valores apropiados de autocomplete (name, email, tel, etc.)",
+      "Identifica el propósito de campos comunes de usuario",
+      "Permite que los navegadores autocompleten información personal"
+    ],
+    sufficientTechniques: [
+      { id: "H98", description: "Usar el atributo autocomplete de HTML5" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.3.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose" }
+    ]
+  }
+);
+
+// Añadir criterios AA a Pauta 1.4 - Distinguible
+wcagData.principles[0].guidelines[3].criteria.push(
+  {
+    id: "contrast-minimum",
+    number: "1.4.3",
+    name: "Contraste (mínimo)",
+    level: "AA",
+    definition: "La presentación visual de texto e imágenes de texto tiene una relación de contraste de al menos 4.5:1, excepto para: Texto grande, Incidental, Logotipos.",
+    purpose: "Asegura que el texto sea legible para personas con baja visión o deficiencias de visión del color.",
+    howToMeet: [
+      "Usa una relación de contraste de al menos 4.5:1 para texto normal",
+      "Usa una relación de contraste de al menos 3:1 para texto grande (18pt o 14pt negrita)",
+      "Verifica el contraste con herramientas como el Contrast Checker",
+      "Prueba el diseño en escala de grises",
+      "Considera usar colores más oscuros o más claros para mejorar el contraste"
+    ],
+    sufficientTechniques: [
+      { id: "G18", description: "Asegurar que existe una relación de contraste de al menos 4.5:1 entre texto y fondo" },
+      { id: "G145", description: "Asegurar que existe una relación de contraste de al menos 3:1 entre texto y fondo para texto grande" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F24", description: "Especificar colores de primer plano sin especificar colores de fondo o viceversa" },
+      { id: "F83", description: "Usar imágenes de fondo que no proporcionan suficiente contraste con el texto de primer plano" }
+    ],
+    resources: [
+      { title: "Understanding 1.4.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum" }
+    ]
+  },
+  {
+    id: "resize-text",
+    number: "1.4.4",
+    name: "Cambio de tamaño del texto",
+    level: "AA",
+    definition: "Excepto para subtítulos e imágenes de texto, el texto puede cambiarse de tamaño sin ayudas técnicas hasta un 200 por ciento sin pérdida de contenido o funcionalidad.",
+    purpose: "Permite a personas con baja visión aumentar el tamaño del texto para leerlo.",
+    howToMeet: [
+      "Usa unidades relativas (em, rem, %) en lugar de píxeles fijos",
+      "No uses tamaños de fuente absolutos",
+      "Prueba el diseño con zoom del navegador al 200%",
+      "Asegura que el contenido no se corta o superpone al hacer zoom",
+      "Evita contenedores con ancho fijo que causen scroll horizontal"
+    ],
+    sufficientTechniques: [
+      { id: "G142", description: "Usar una tecnología que tiene unidades de medida relativas comúnmente disponibles" },
+      { id: "C28", description: "Especificar el tamaño de los contenedores de texto usando unidades em" },
+      { id: "C12", description: "Usar porcentajes para tamaños de fuente" },
+      { id: "C13", description: "Usar tamaños de fuente nombrados" },
+      { id: "C14", description: "Usar unidades em para tamaños de fuente" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F69", description: "No permitir que el texto se redimensione hasta 200% sin pérdida de contenido o funcionalidad" },
+      { id: "F80", description: "Usar unidades absolutas en CSS" }
+    ],
+    resources: [
+      { title: "Understanding 1.4.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/resize-text" }
+    ]
+  },
+  {
+    id: "images-of-text",
+    number: "1.4.5",
+    name: "Imágenes de texto",
+    level: "AA",
+    definition: "Si las tecnologías que se están usando pueden proporcionar la presentación visual, se usa texto para transmitir información en lugar de imágenes de texto excepto para: Personalizable, Esencial.",
+    purpose: "Permite a los usuarios personalizar la presentación del texto según sus necesidades.",
+    howToMeet: [
+      "Usa texto real en lugar de imágenes de texto siempre que sea posible",
+      "Usa CSS para estilizar texto en lugar de crear imágenes",
+      "Usa fuentes web para tipografías especiales",
+      "Solo usa imágenes de texto cuando sea esencial (logotipos, marcas)"
+    ],
+    sufficientTechniques: [
+      { id: "C22", description: "Usar CSS para controlar la presentación visual del texto" },
+      { id: "C30", description: "Usar CSS para reemplazar texto con imágenes de texto y proporcionar controles de interfaz de usuario para cambiar" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.4.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text" }
+    ]
+  },
+  {
+    id: "reflow",
+    number: "1.4.10",
+    name: "Reajuste",
+    level: "AA",
+    definition: "El contenido puede presentarse sin pérdida de información o funcionalidad, y sin requerir desplazamiento en dos dimensiones para: Contenido de desplazamiento vertical a un ancho equivalente a 320 píxeles CSS; Contenido de desplazamiento horizontal a una altura equivalente a 256 píxeles CSS.",
+    purpose: "Permite a personas con baja visión ver contenido sin necesidad de desplazamiento horizontal.",
+    howToMeet: [
+      "Usa diseño responsive que se adapta a anchos pequeños",
+      "Evita anchos fijos en píxeles",
+      "Usa media queries para adaptar el diseño",
+      "Prueba el diseño a 320px de ancho con zoom al 400%",
+      "Permite que el contenido fluya verticalmente"
+    ],
+    sufficientTechniques: [
+      { id: "C32", description: "Usar media queries y grid CSS para reajustar columnas" },
+      { id: "C31", description: "Usar CSS Flexbox para reajustar contenido" },
+      { id: "C33", description: "Permitir que el contenido se reajuste" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F102", description: "Requerir desplazamiento en dos dimensiones" }
+    ],
+    resources: [
+      { title: "Understanding 1.4.10", url: "https://www.w3.org/WAI/WCAG22/Understanding/reflow" }
+    ]
+  },
+  {
+    id: "non-text-contrast",
+    number: "1.4.11",
+    name: "Contraste no textual",
+    level: "AA",
+    definition: "La presentación visual de lo siguiente tiene una relación de contraste de al menos 3:1 contra el/los color(es) adyacente(s): Componentes de interfaz de usuario, Objetos gráficos.",
+    purpose: "Asegura que los controles y gráficos importantes sean visibles para personas con baja visión.",
+    howToMeet: [
+      "Usa una relación de contraste de al menos 3:1 para bordes de controles",
+      "Asegura que los iconos tienen suficiente contraste",
+      "Verifica el contraste de estados de foco",
+      "Asegura que los gráficos informativos tienen suficiente contraste"
+    ],
+    sufficientTechniques: [
+      { id: "G195", description: "Usar un indicador de foco visible con una relación de contraste de al menos 3:1" },
+      { id: "G207", description: "Asegurar que un contraste de 3:1 se proporciona para iconos" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F78", description: "Estilizar controles de formulario de forma que no tienen suficiente contraste" }
+    ],
+    resources: [
+      { title: "Understanding 1.4.11", url: "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast" }
+    ]
+  },
+  {
+    id: "text-spacing",
+    number: "1.4.12",
+    name: "Espaciado del texto",
+    level: "AA",
+    definition: "En contenido implementado usando lenguajes de marcado que soportan las siguientes propiedades de estilo de texto, no se pierde contenido o funcionalidad estableciendo todo lo siguiente y sin cambiar ninguna otra propiedad de estilo: Altura de línea (interlineado) al menos 1.5 veces el tamaño de fuente; Espaciado siguiente a párrafos al menos 2 veces el tamaño de fuente; Espaciado entre letras (tracking) al menos 0.12 veces el tamaño de fuente; Espaciado entre palabras al menos 0.16 veces el tamaño de fuente.",
+    purpose: "Permite a personas con dislexia y baja visión ajustar el espaciado del texto para mejorar la legibilidad.",
+    howToMeet: [
+      "No uses alturas de contenedor fijas que corten texto",
+      "Permite que el texto se expanda sin pérdida de contenido",
+      "Prueba con espaciado de texto aumentado",
+      "Usa unidades relativas para espaciado"
+    ],
+    sufficientTechniques: [
+      { id: "C36", description: "Permitir que el espaciado del texto se anule" },
+      { id: "C35", description: "Permitir que el espaciado entre palabras y letras en texto se ajuste sin pérdida de contenido o funcionalidad" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F104", description: "Usar alturas fijas que causan que el texto se corte cuando se aumenta el espaciado" }
+    ],
+    resources: [
+      { title: "Understanding 1.4.12", url: "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing" }
+    ]
+  },
+  {
+    id: "content-on-hover-or-focus",
+    number: "1.4.13",
+    name: "Contenido en hover o focus",
+    level: "AA",
+    definition: "Cuando recibir y luego quitar el hover del puntero o el foco del teclado dispara contenido adicional para volverse visible y luego oculto, se cumple lo siguiente: Descartable, Hoverable, Persistente.",
+    purpose: "Asegura que el contenido emergente no interfiere con la visualización de otro contenido.",
+    howToMeet: [
+      "Permite cerrar contenido emergente con Escape",
+      "Permite mover el puntero sobre el contenido emergente sin que desaparezca",
+      "Mantén el contenido visible hasta que el usuario lo descarte o ya no sea relevante",
+      "No uses timeouts automáticos para ocultar contenido importante"
+    ],
+    sufficientTechniques: [
+      { id: "SCR39", description: "Hacer que el contenido en hover o focus sea descartable, hoverable y persistente" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F95", description: "Contenido adicional en hover que no puede ser descartado" }
+    ],
+    resources: [
+      { title: "Understanding 1.4.13", url: "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus" }
+    ]
+  }
+);
+
+// Añadir criterios AA a Pauta 2.4 - Navegable
+wcagData.principles[1].guidelines[3].criteria.push(
+  {
+    id: "multiple-ways",
+    number: "2.4.5",
+    name: "Múltiples vías",
+    level: "AA",
+    definition: "Se proporciona más de una vía para localizar una página web dentro de un conjunto de páginas web excepto cuando la página web es el resultado, o un paso, de un proceso.",
+    purpose: "Permite a los usuarios encontrar contenido de la manera que mejor se adapte a sus necesidades.",
+    howToMeet: [
+      "Proporciona un menú de navegación",
+      "Proporciona un mapa del sitio",
+      "Proporciona una función de búsqueda",
+      "Proporciona una lista de páginas relacionadas",
+      "Proporciona una tabla de contenidos"
+    ],
+    sufficientTechniques: [
+      { id: "G125", description: "Proporcionar enlaces para navegar a páginas web relacionadas" },
+      { id: "G64", description: "Proporcionar una tabla de contenidos" },
+      { id: "G63", description: "Proporcionar un mapa del sitio" },
+      { id: "G161", description: "Proporcionar una función de búsqueda" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.4.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways" }
+    ]
+  },
+  {
+    id: "headings-and-labels",
+    number: "2.4.6",
+    name: "Encabezados y etiquetas",
+    level: "AA",
+    definition: "Los encabezados y las etiquetas describen el tema o propósito.",
+    purpose: "Ayuda a los usuarios a entender qué información contiene cada sección y formulario.",
+    howToMeet: [
+      "Usa encabezados descriptivos que resumen el contenido de la sección",
+      "Usa etiquetas de formulario claras y descriptivas",
+      "Evita encabezados genéricos como 'Más información'",
+      "Asegura que los encabezados son únicos cuando sea posible"
+    ],
+    sufficientTechniques: [
+      { id: "G130", description: "Proporcionar encabezados descriptivos" },
+      { id: "G131", description: "Proporcionar etiquetas descriptivas" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.4.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels" }
+    ]
+  },
+  {
+    id: "focus-visible",
+    number: "2.4.7",
+    name: "Foco visible",
+    level: "AA",
+    definition: "Cualquier interfaz de usuario operable por teclado tiene un modo de operación donde el indicador de foco del teclado es visible.",
+    purpose: "Permite a usuarios de teclado ver qué elemento tiene el foco.",
+    howToMeet: [
+      "No elimines el outline predeterminado del navegador sin proporcionar un reemplazo",
+      "Proporciona un indicador de foco personalizado visible",
+      "Asegura que el indicador de foco tiene suficiente contraste",
+      "Prueba la navegación por teclado para verificar visibilidad del foco"
+    ],
+    sufficientTechniques: [
+      { id: "G149", description: "Usar indicadores de foco del agente de usuario" },
+      { id: "G165", description: "Usar el indicador de foco predeterminado de la plataforma" },
+      { id: "G195", description: "Usar un indicador de foco visible proporcionado por el autor" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F55", description: "Usar CSS para eliminar el indicador de foco visible" },
+      { id: "F78", description: "Estilizar el indicador de foco de forma que no es visible" }
+    ],
+    resources: [
+      { title: "Understanding 2.4.7", url: "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible" }
+    ]
+  },
+  {
+    id: "focus-not-obscured-minimum",
+    number: "2.4.11",
+    name: "Foco no oscurecido (mínimo)",
+    level: "AA",
+    definition: "Cuando un componente de interfaz de usuario recibe el foco del teclado, el componente no está completamente oculto debido a contenido creado por el autor.",
+    purpose: "Asegura que los usuarios de teclado pueden ver el elemento que tiene el foco.",
+    howToMeet: [
+      "Asegura que elementos con foco no quedan ocultos por contenido sticky",
+      "Ajusta el scroll para que elementos con foco sean visibles",
+      "Evita que modales u overlays oculten elementos con foco",
+      "Usa z-index apropiadamente para gestionar capas"
+    ],
+    sufficientTechniques: [
+      { id: "C43", description: "Usar CSS scroll-padding para desplazar contenido fuera de áreas sticky" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.4.11", url: "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum" }
+    ]
+  }
+);
+
+// Añadir criterios AA a Pauta 2.5 - Modalidades de entrada
+wcagData.principles[1].guidelines[4].criteria.push(
+  {
+    id: "target-size-minimum",
+    number: "2.5.8",
+    name: "Tamaño del objetivo (mínimo)",
+    level: "AA",
+    definition: "El tamaño del objetivo para entradas de puntero es de al menos 24 por 24 píxeles CSS, excepto cuando: Espaciado, Equivalente, En línea, Control del agente de usuario, Esencial.",
+    purpose: "Facilita la activación de controles para personas con destreza limitada.",
+    howToMeet: [
+      "Asegura que los objetivos táctiles tienen al menos 24x24 píxeles CSS",
+      "Proporciona suficiente espacio entre objetivos táctiles",
+      "Usa padding para aumentar el área de toque de elementos pequeños",
+      "Considera usar 44x44 píxeles para mejor usabilidad"
+    ],
+    sufficientTechniques: [
+      { id: "C42", description: "Usar min-height y min-width para asegurar tamaños de objetivo suficientes" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.5.8", url: "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum" }
+    ]
+  },
+  {
+    id: "dragging-movements",
+    number: "2.5.7",
+    name: "Movimientos de arrastre",
+    level: "AA",
+    definition: "Toda funcionalidad que usa un movimiento de arrastre para su operación puede lograrse con un solo puntero sin arrastrar, a menos que arrastrar sea esencial o la funcionalidad esté determinada por el agente de usuario y no modificada por el autor.",
+    purpose: "Permite a personas que no pueden realizar movimientos de arrastre usar la funcionalidad.",
+    howToMeet: [
+      "Proporciona botones o controles alternativos para funcionalidad de arrastrar",
+      "Permite reordenar elementos con botones arriba/abajo",
+      "Proporciona campos de entrada para establecer valores en lugar de sliders",
+      "Usa controles de teclado además de arrastrar"
+    ],
+    sufficientTechniques: [
+      { id: "G219", description: "Asegurar que una alternativa está disponible para funcionalidad de arrastrar y soltar" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.5.7", url: "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements" }
+    ]
+  }
+);
+
+// Añadir criterios AA a Pauta 3.1 - Legible
+wcagData.principles[2].guidelines[0].criteria.push(
+  {
+    id: "language-of-parts",
+    number: "3.1.2",
+    name: "Idioma de las partes",
+    level: "AA",
+    definition: "El idioma de cada pasaje o frase en el contenido puede determinarse por software excepto para nombres propios, términos técnicos, palabras de idioma indeterminado y palabras o frases que se han convertido en parte del lenguaje vernáculo del texto inmediatamente circundante.",
+    purpose: "Permite a los lectores de pantalla pronunciar correctamente palabras en diferentes idiomas.",
+    howToMeet: [
+      "Usa el atributo lang en elementos que contienen texto en un idioma diferente",
+      "Marca frases o párrafos en idiomas extranjeros",
+      "Especifica el código de idioma correcto para cada sección",
+      "No es necesario marcar nombres propios o términos técnicos"
+    ],
+    sufficientTechniques: [
+      { id: "H58", description: "Usar atributos de idioma para identificar cambios en el idioma humano" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.1.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts" }
+    ]
+  }
+);
+
+// Añadir criterios AA a Pauta 3.2 - Predecible
+wcagData.principles[2].guidelines[1].criteria.push(
+  {
+    id: "consistent-navigation",
+    number: "3.2.3",
+    name: "Navegación coherente",
+    level: "AA",
+    definition: "Los mecanismos de navegación que se repiten en múltiples páginas web dentro de un conjunto de páginas web ocurren en el mismo orden relativo cada vez que se repiten, a menos que el usuario inicie un cambio.",
+    purpose: "Ayuda a los usuarios a localizar funcionalidad de navegación repetida más fácilmente.",
+    howToMeet: [
+      "Mantén el menú de navegación en la misma posición en todas las páginas",
+      "Mantén el orden de los elementos del menú consistente",
+      "Usa el mismo diseño de navegación en todo el sitio",
+      "Solo cambia el orden si el usuario lo solicita"
+    ],
+    sufficientTechniques: [
+      { id: "G61", description: "Presentar componentes repetidos en el mismo orden relativo cada vez que aparecen" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F66", description: "Presentar mecanismos de navegación en un orden diferente en diferentes páginas" }
+    ],
+    resources: [
+      { title: "Understanding 3.2.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation" }
+    ]
+  },
+  {
+    id: "consistent-identification",
+    number: "3.2.4",
+    name: "Identificación coherente",
+    level: "AA",
+    definition: "Los componentes que tienen la misma funcionalidad dentro de un conjunto de páginas web se identifican de manera coherente.",
+    purpose: "Ayuda a los usuarios a reconocer funcionalidad consistente en diferentes páginas.",
+    howToMeet: [
+      "Usa el mismo texto de etiqueta para controles con la misma función",
+      "Usa los mismos iconos para funciones similares",
+      "Usa el mismo texto alternativo para iconos con la misma función",
+      "Mantén consistencia en nombres de botones y enlaces"
+    ],
+    sufficientTechniques: [
+      { id: "G197", description: "Usar etiquetas, nombres y alternativas textuales consistentemente para contenido que tiene la misma funcionalidad" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F31", description: "Usar dos etiquetas diferentes para la misma función en diferentes páginas web" }
+    ],
+    resources: [
+      { title: "Understanding 3.2.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification" }
+    ]
+  },
+  {
+    id: "consistent-help",
+    number: "3.2.6",
+    name: "Ayuda coherente",
+    level: "AA",
+    definition: "Si una página web contiene cualquiera de los siguientes mecanismos de ayuda, y esos mecanismos se repiten en múltiples páginas web dentro de un conjunto de páginas web, ocurren en el mismo orden relativo a otro contenido de página, a menos que el usuario inicie un cambio: Datos de contacto humano, Mecanismo de autoayuda.",
+    purpose: "Ayuda a los usuarios a encontrar ayuda de manera consistente en todo el sitio.",
+    howToMeet: [
+      "Coloca enlaces de ayuda en la misma ubicación en todas las páginas",
+      "Mantén el orden de opciones de ayuda consistente",
+      "Usa la misma terminología para opciones de ayuda",
+      "Proporciona acceso consistente a información de contacto"
+    ],
+    sufficientTechniques: [
+      { id: "G220", description: "Proporcionar un mecanismo de ayuda en una ubicación consistente" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.2.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help" }
+    ]
+  }
+);
+
+// Añadir criterios AA a Pauta 3.3 - Entrada de datos asistida
+wcagData.principles[2].guidelines[2].criteria.push(
+  {
+    id: "error-suggestion",
+    number: "3.3.3",
+    name: "Sugerencias ante errores",
+    level: "AA",
+    definition: "Si se detecta automáticamente un error de entrada y se conocen sugerencias para la corrección, entonces las sugerencias se proporcionan al usuario, a menos que ponga en riesgo la seguridad o el propósito del contenido.",
+    purpose: "Ayuda a los usuarios a corregir errores proporcionando orientación específica.",
+    howToMeet: [
+      "Proporciona sugerencias específicas para corregir errores",
+      "Indica el formato correcto cuando la entrada no es válida",
+      "Proporciona ejemplos de entrada correcta",
+      "Ofrece opciones válidas cuando sea posible",
+      "No proporciones sugerencias que comprometan la seguridad"
+    ],
+    sufficientTechniques: [
+      { id: "G83", description: "Proporcionar descripciones textuales para identificar campos requeridos que no se completaron" },
+      { id: "G84", description: "Proporcionar una descripción textual cuando el usuario proporciona información que no está en la lista de valores permitidos" },
+      { id: "G85", description: "Proporcionar una descripción textual cuando la entrada del usuario cae fuera del formato o valores requeridos" },
+      { id: "G177", description: "Proporcionar texto sugerido de corrección" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.3.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion" }
+    ]
+  },
+  {
+    id: "error-prevention-legal-financial-data",
+    number: "3.3.4",
+    name: "Prevención de errores (legales, financieros, datos)",
+    level: "AA",
+    definition: "Para páginas web que causan que ocurran compromisos legales o transacciones financieras para el usuario, que modifican o eliminan datos controlables por el usuario en sistemas de almacenamiento de datos, o que envían respuestas de prueba del usuario, se cumple al menos uno de los siguientes: Reversible, Verificado, Confirmado.",
+    purpose: "Previene errores costosos en transacciones importantes.",
+    howToMeet: [
+      "Permite a los usuarios revertir envíos",
+      "Proporciona una página de revisión antes de enviar",
+      "Requiere confirmación explícita para acciones importantes",
+      "Permite a los usuarios verificar y corregir información antes de enviar",
+      "Proporciona un mecanismo para deshacer transacciones"
+    ],
+    sufficientTechniques: [
+      { id: "G164", description: "Proporcionar un período de tiempo después del envío cuando el usuario puede actualizar o cancelar" },
+      { id: "G98", description: "Proporcionar la capacidad de revisar y corregir respuestas antes del envío final" },
+      { id: "G155", description: "Proporcionar una casilla de verificación además del botón de envío" },
+      { id: "G168", description: "Solicitar confirmación para continuar con la acción seleccionada" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.3.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data" }
+    ]
+  },
+  {
+    id: "redundant-entry",
+    number: "3.3.7",
+    name: "Entrada redundante",
+    level: "AA",
+    definition: "La información previamente ingresada por o proporcionada al usuario que se requiere ingresar nuevamente en el mismo proceso se auto-completa o está disponible para que el usuario la seleccione, excepto cuando: Es esencial volver a ingresar la información, La información es requerida para asegurar la seguridad del contenido, La información previamente ingresada ya no es válida.",
+    purpose: "Reduce la carga cognitiva al evitar que los usuarios ingresen la misma información múltiples veces.",
+    howToMeet: [
+      "Usa autocompletado para campos previamente ingresados",
+      "Proporciona opciones para seleccionar información previamente ingresada",
+      "Mantén datos de sesión para evitar re-entrada",
+      "Permite copiar información entre pasos de un proceso"
+    ],
+    sufficientTechniques: [
+      { id: "G221", description: "Proporcionar datos de un paso anterior en un proceso" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.3.7", url: "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry" }
+    ]
+  },
+  {
+    id: "accessible-authentication-minimum",
+    number: "3.3.8",
+    name: "Autenticación accesible (mínimo)",
+    level: "AA",
+    definition: "No se usa una prueba de función cognitiva (como recordar una contraseña o resolver un rompecabezas) para ningún paso en un proceso de autenticación a menos que ese paso proporcione al menos uno de los siguientes: Alternativa, Mecanismo, Reconocimiento de objeto, Contenido personal.",
+    purpose: "Permite a personas con discapacidades cognitivas autenticarse sin barreras innecesarias.",
+    howToMeet: [
+      "Proporciona alternativas a pruebas cognitivas (ej: autenticación biométrica)",
+      "Permite copiar y pegar contraseñas",
+      "Soporta gestores de contraseñas",
+      "Usa autenticación de dos factores con opciones accesibles",
+      "Proporciona mecanismos de reconocimiento en lugar de recuerdo"
+    ],
+    sufficientTechniques: [
+      { id: "G218", description: "Proporcionar un mecanismo de autenticación que no depende de una prueba de función cognitiva" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F109", description: "Requerir que los usuarios resuelvan un CAPTCHA sin proporcionar una alternativa accesible" }
+    ],
+    resources: [
+      { title: "Understanding 3.3.8", url: "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum" }
+    ]
+  }
+);
+
+// Añadir criterios AA a Pauta 4.1 - Compatible
+wcagData.principles[3].guidelines[0].criteria.push(
+  {
+    id: "status-messages",
+    number: "4.1.3",
+    name: "Mensajes de estado",
+    level: "AA",
+    definition: "En contenido implementado usando lenguajes de marcado, los mensajes de estado pueden determinarse por software a través de función o propiedades de tal manera que pueden presentarse al usuario por tecnologías de asistencia sin recibir el foco.",
+    purpose: "Asegura que los usuarios de tecnologías de asistencia son informados de cambios importantes sin interrumpir su flujo de trabajo.",
+    howToMeet: [
+      "Usa role=\"status\" para mensajes de estado",
+      "Usa role=\"alert\" para mensajes urgentes",
+      "Usa aria-live=\"polite\" para actualizaciones no urgentes",
+      "Usa aria-live=\"assertive\" para actualizaciones urgentes",
+      "Asegura que los mensajes no requieren que el usuario mueva el foco"
+    ],
+    sufficientTechniques: [
+      { id: "G83", description: "Proporcionar descripciones textuales para identificar campos requeridos" },
+      { id: "G84", description: "Proporcionar una descripción textual cuando el usuario proporciona información no válida" },
+      { id: "G85", description: "Proporcionar una descripción textual cuando la entrada cae fuera del formato requerido" },
+      { id: "G193", description: "Proporcionar ayuda por un asistente en la página web" },
+      { id: "G194", description: "Proporcionar corrección ortográfica y sugerencias para entrada de texto" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 4.1.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/status-messages" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 1.2 - Medios tempodependientes
+wcagData.principles[0].guidelines[1].criteria.push(
+  {
+    id: "sign-language-prerecorded",
+    number: "1.2.6",
+    name: "Lengua de señas (grabado)",
+    level: "AAA",
+    definition: "Se proporciona interpretación en lengua de señas para todo el contenido de audio grabado dentro de contenido multimedia sincronizado.",
+    purpose: "Proporciona acceso a personas sordas cuyo primer idioma es la lengua de señas.",
+    howToMeet: [
+      "Proporciona un intérprete de lengua de señas en el vídeo",
+      "Proporciona una versión alternativa del vídeo con lengua de señas",
+      "Asegura que el intérprete es claramente visible"
+    ],
+    sufficientTechniques: [
+      { id: "G54", description: "Incluir un intérprete de lengua de señas en el flujo de vídeo" },
+      { id: "G81", description: "Proporcionar una versión sincronizada del vídeo del intérprete de lengua de señas" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.2.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/sign-language-prerecorded" }
+    ]
+  },
+  {
+    id: "extended-audio-description-prerecorded",
+    number: "1.2.7",
+    name: "Audiodescripción extendida (grabado)",
+    level: "AAA",
+    definition: "Cuando las pausas en el audio de primer plano son insuficientes para permitir que las audiodescripciones transmitan el sentido del vídeo, se proporciona audiodescripción extendida para todo el contenido de vídeo grabado en contenido multimedia sincronizado.",
+    purpose: "Proporciona descripciones más completas cuando las pausas naturales son insuficientes.",
+    howToMeet: [
+      "Pausa el vídeo para insertar descripciones más largas",
+      "Proporciona una versión extendida del vídeo con pausas para descripciones",
+      "Asegura que las descripciones cubren toda la información visual importante"
+    ],
+    sufficientTechniques: [
+      { id: "G8", description: "Proporcionar un vídeo con audiodescripción extendida" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.2.7", url: "https://www.w3.org/WAI/WCAG22/Understanding/extended-audio-description-prerecorded" }
+    ]
+  },
+  {
+    id: "media-alternative-prerecorded",
+    number: "1.2.8",
+    name: "Medio alternativo (grabado)",
+    level: "AAA",
+    definition: "Se proporciona una alternativa para los medios tempodependientes para todo el contenido multimedia sincronizado grabado y para todo el contenido de solo vídeo grabado.",
+    purpose: "Proporciona acceso completo a información en formatos alternativos.",
+    howToMeet: [
+      "Proporciona una transcripción completa del contenido multimedia",
+      "Incluye descripciones de audio y visual en la transcripción",
+      "Proporciona la transcripción cerca del contenido multimedia"
+    ],
+    sufficientTechniques: [
+      { id: "G69", description: "Proporcionar una alternativa para medios tempodependientes" },
+      { id: "G58", description: "Colocar un enlace a la alternativa para medios tempodependientes inmediatamente después del contenido no textual" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.2.8", url: "https://www.w3.org/WAI/WCAG22/Understanding/media-alternative-prerecorded" }
+    ]
+  },
+  {
+    id: "audio-only-live",
+    number: "1.2.9",
+    name: "Solo audio (en directo)",
+    level: "AAA",
+    definition: "Se proporciona una alternativa para los medios tempodependientes que presenta información equivalente para contenido de solo audio en directo.",
+    purpose: "Proporciona acceso a contenido de audio en directo para personas sordas.",
+    howToMeet: [
+      "Proporciona subtítulos en tiempo real para audio en directo",
+      "Proporciona una transcripción en tiempo real",
+      "Usa servicios de subtitulado en vivo"
+    ],
+    sufficientTechniques: [
+      { id: "G151", description: "Proporcionar un enlace a una transcripción de texto de un archivo de audio preparado" },
+      { id: "G150", description: "Proporcionar texto basado en lengua de señas por medio de streaming de vídeo" },
+      { id: "G157", description: "Incorporar una alternativa de audio en directo en una página web" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.2.9", url: "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-live" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 1.3 - Adaptable
+wcagData.principles[0].guidelines[2].criteria.push(
+  {
+    id: "identify-purpose",
+    number: "1.3.6",
+    name: "Identificar el propósito",
+    level: "AAA",
+    definition: "En contenido implementado usando lenguajes de marcado, el propósito de los componentes de interfaz de usuario, iconos y regiones puede determinarse por software.",
+    purpose: "Permite a las tecnologías de asistencia personalizar la presentación del contenido.",
+    howToMeet: [
+      "Usa atributos autocomplete apropiados",
+      "Usa roles ARIA para identificar regiones",
+      "Usa iconos con significado semántico",
+      "Proporciona metadatos sobre el propósito de los componentes"
+    ],
+    sufficientTechniques: [
+      { id: "ARIA11", description: "Usar roles ARIA para identificar regiones de una página" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.3.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 1.4 - Distinguible
+wcagData.principles[0].guidelines[3].criteria.push(
+  {
+    id: "contrast-enhanced",
+    number: "1.4.6",
+    name: "Contraste (mejorado)",
+    level: "AAA",
+    definition: "La presentación visual de texto e imágenes de texto tiene una relación de contraste de al menos 7:1, excepto para: Texto grande, Incidental, Logotipos.",
+    purpose: "Proporciona contraste mejorado para personas con pérdida de visión más severa.",
+    howToMeet: [
+      "Usa una relación de contraste de al menos 7:1 para texto normal",
+      "Usa una relación de contraste de al menos 4.5:1 para texto grande",
+      "Verifica el contraste con herramientas especializadas",
+      "Usa colores con mayor diferencia de luminosidad"
+    ],
+    sufficientTechniques: [
+      { id: "G17", description: "Asegurar que una relación de contraste de al menos 7:1 existe entre texto y fondo" },
+      { id: "G18", description: "Asegurar que una relación de contraste de al menos 4.5:1 existe entre texto y fondo para texto grande" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.4.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced" }
+    ]
+  },
+  {
+    id: "low-or-no-background-audio",
+    number: "1.4.7",
+    name: "Sonido de fondo bajo o ausente",
+    level: "AAA",
+    definition: "Para contenido de solo audio grabado que (1) contiene principalmente habla en primer plano, (2) no es un CAPTCHA de audio o logo de audio, y (3) no es vocalización destinada principalmente a ser una expresión musical como cantar o rapear, se cumple al menos uno de los siguientes: Sin fondo, Apagar, 20 dB.",
+    purpose: "Permite a personas con dificultades auditivas escuchar el habla sin interferencia de sonidos de fondo.",
+    howToMeet: [
+      "Elimina o minimiza el audio de fondo",
+      "Proporciona un mecanismo para apagar el audio de fondo",
+      "Asegura que el audio de fondo es al menos 20 dB más bajo que el habla",
+      "Usa audio limpio sin ruido de fondo"
+    ],
+    sufficientTechniques: [
+      { id: "G56", description: "Mezclar archivos de audio de forma que los sonidos no de habla sean al menos 20 dB más bajos que el contenido de habla" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.4.7", url: "https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio" }
+    ]
+  },
+  {
+    id: "visual-presentation",
+    number: "1.4.8",
+    name: "Presentación visual",
+    level: "AAA",
+    definition: "Para la presentación visual de bloques de texto, está disponible un mecanismo para lograr lo siguiente: Colores de primer plano y fondo seleccionables por el usuario, Ancho no más de 80 caracteres, Texto no justificado, Espaciado de línea al menos 1.5 en párrafos, Espaciado de párrafo al menos 1.5 veces mayor que el espaciado de línea, Texto redimensionable sin tecnología de asistencia hasta 200%.",
+    purpose: "Permite a personas con discapacidades de lectura personalizar la presentación del texto.",
+    howToMeet: [
+      "Permite a los usuarios cambiar colores de texto y fondo",
+      "Limita el ancho de línea a 80 caracteres o menos",
+      "No uses texto justificado",
+      "Usa espaciado de línea de al menos 1.5",
+      "Usa espaciado entre párrafos de al menos 1.5 veces el espaciado de línea"
+    ],
+    sufficientTechniques: [
+      { id: "C23", description: "Especificar colores de texto y fondo de contenido secundario como CSS" },
+      { id: "C25", description: "Especificar bordes y diseño en CSS para delinear áreas de una página web" },
+      { id: "G156", description: "Usar una tecnología que tiene unidades de medida relativas comúnmente disponibles" },
+      { id: "G148", description: "No especificar color de fondo, color de texto, o justificación de texto" },
+      { id: "G175", description: "Proporcionar una herramienta de selección de color de múltiples colores en la página" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.4.8", url: "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation" }
+    ]
+  },
+  {
+    id: "images-of-text-no-exception",
+    number: "1.4.9",
+    name: "Imágenes de texto (sin excepciones)",
+    level: "AAA",
+    definition: "Las imágenes de texto solo se usan para decoración pura o cuando una presentación particular de texto es esencial para la información que se transmite.",
+    purpose: "Maximiza la flexibilidad de presentación del texto.",
+    howToMeet: [
+      "Usa texto real en lugar de imágenes de texto en todos los casos excepto logotipos",
+      "Usa CSS y fuentes web para lograr efectos visuales",
+      "Solo usa imágenes de texto cuando sea absolutamente esencial"
+    ],
+    sufficientTechniques: [
+      { id: "C22", description: "Usar CSS para controlar la presentación visual del texto" },
+      { id: "C30", description: "Usar CSS para reemplazar texto con imágenes de texto" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 1.4.9", url: "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text-no-exception" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 2.1 - Accesible por teclado
+wcagData.principles[1].guidelines[0].criteria.push(
+  {
+    id: "keyboard-no-exception",
+    number: "2.1.3",
+    name: "Teclado (sin excepciones)",
+    level: "AAA",
+    definition: "Toda la funcionalidad del contenido es operable a través de una interfaz de teclado sin requerir cadencias específicas para pulsaciones individuales.",
+    purpose: "Asegura acceso completo por teclado sin excepciones.",
+    howToMeet: [
+      "Proporciona acceso por teclado a toda la funcionalidad sin excepciones",
+      "No requieras trazado de movimientos para ninguna funcionalidad",
+      "Proporciona alternativas de teclado para todas las interacciones"
+    ],
+    sufficientTechniques: [
+      { id: "G202", description: "Asegurar control por teclado para toda la funcionalidad" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.1.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/keyboard-no-exception" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 2.2 - Tiempo suficiente
+wcagData.principles[1].guidelines[1].criteria.push(
+  {
+    id: "no-timing",
+    number: "2.2.3",
+    name: "Sin tiempo",
+    level: "AAA",
+    definition: "El tiempo no es una parte esencial del evento o actividad presentada por el contenido, excepto para multimedia sincronizado no interactivo y eventos en tiempo real.",
+    purpose: "Elimina barreras de tiempo para personas que necesitan más tiempo.",
+    howToMeet: [
+      "Elimina todos los límites de tiempo no esenciales",
+      "No uses timeouts de sesión a menos que sean esenciales para seguridad",
+      "Permite a los usuarios completar tareas a su propio ritmo"
+    ],
+    sufficientTechniques: [
+      { id: "G5", description: "Permitir a los usuarios completar una actividad sin ningún límite de tiempo" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.2.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/no-timing" }
+    ]
+  },
+  {
+    id: "interruptions",
+    number: "2.2.4",
+    name: "Interrupciones",
+    level: "AAA",
+    definition: "Las interrupciones pueden posponerse o suprimirse por el usuario, excepto las interrupciones que involucran una emergencia.",
+    purpose: "Permite a los usuarios controlar interrupciones que pueden distraerlos.",
+    howToMeet: [
+      "Permite a los usuarios posponer notificaciones no urgentes",
+      "Proporciona configuración para desactivar interrupciones",
+      "Solo interrumpe automáticamente para emergencias",
+      "Permite a los usuarios controlar cuándo reciben actualizaciones"
+    ],
+    sufficientTechniques: [
+      { id: "G75", description: "Proporcionar un mecanismo para posponer cualquier actualización de contenido" },
+      { id: "G76", description: "Proporcionar un mecanismo para solicitar una actualización del contenido en lugar de actualizarlo automáticamente" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.2.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/interruptions" }
+    ]
+  },
+  {
+    id: "re-authenticating",
+    number: "2.2.5",
+    name: "Re-autenticación",
+    level: "AAA",
+    definition: "Cuando expira una sesión autenticada, el usuario puede continuar la actividad sin pérdida de datos después de re-autenticarse.",
+    purpose: "Previene pérdida de datos cuando expiran sesiones.",
+    howToMeet: [
+      "Guarda datos del usuario antes de que expire la sesión",
+      "Permite al usuario continuar donde lo dejó después de re-autenticarse",
+      "Proporciona advertencia antes de que expire la sesión",
+      "Usa almacenamiento local para preservar datos"
+    ],
+    sufficientTechniques: [
+      { id: "G105", description: "Guardar datos para que estén disponibles después de que el usuario se re-autentique" },
+      { id: "G181", description: "Codificar datos del usuario como datos ocultos o encriptados en una página de re-autenticación" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.2.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/re-authenticating" }
+    ]
+  },
+  {
+    id: "timeouts",
+    number: "2.2.6",
+    name: "Tiempos de espera",
+    level: "AAA",
+    definition: "Se advierte a los usuarios de la duración de cualquier inactividad del usuario que podría causar pérdida de datos, a menos que los datos se preserven por más de 20 horas cuando el usuario no realiza ninguna acción.",
+    purpose: "Permite a los usuarios saber cuánto tiempo tienen antes de perder su trabajo.",
+    howToMeet: [
+      "Informa a los usuarios sobre límites de tiempo de inactividad",
+      "Proporciona advertencias antes de que expire el tiempo",
+      "Preserva datos por al menos 20 horas de inactividad",
+      "Documenta políticas de timeout claramente"
+    ],
+    sufficientTechniques: [
+      { id: "G198", description: "Proporcionar una forma para que el usuario solicite más tiempo" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.2.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/timeouts" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 2.3 - Convulsiones y reacciones físicas
+wcagData.principles[1].guidelines[2].criteria.push(
+  {
+    id: "three-flashes",
+    number: "2.3.2",
+    name: "Tres destellos",
+    level: "AAA",
+    definition: "Las páginas web no contienen nada que destelle más de tres veces en un segundo.",
+    purpose: "Previene ataques epilépticos eliminando todo contenido que destella.",
+    howToMeet: [
+      "Elimina todo contenido que destelle más de tres veces por segundo",
+      "No uses animaciones que destellen rápidamente",
+      "Verifica todo contenido animado con herramientas de análisis"
+    ],
+    sufficientTechniques: [
+      { id: "G19", description: "Asegurar que ningún componente del contenido destella más de tres veces en un segundo" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.3.2", url: "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes" }
+    ]
+  },
+  {
+    id: "animation-from-interactions",
+    number: "2.3.3",
+    name: "Animación de interacciones",
+    level: "AAA",
+    definition: "La animación de movimiento activada por interacción puede deshabilitarse, a menos que la animación sea esencial para la funcionalidad o la información que se transmite.",
+    purpose: "Permite a personas con trastornos vestibulares desactivar animaciones que pueden causar mareos.",
+    howToMeet: [
+      "Proporciona una configuración para desactivar animaciones",
+      "Respeta la preferencia prefers-reduced-motion del sistema",
+      "Permite a los usuarios controlar animaciones",
+      "Solo usa animaciones esenciales"
+    ],
+    sufficientTechniques: [
+      { id: "C39", description: "Usar la media query prefers-reduced-motion para detectar configuración del sistema" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.3.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 2.4 - Navegable
+wcagData.principles[1].guidelines[3].criteria.push(
+  {
+    id: "location",
+    number: "2.4.8",
+    name: "Ubicación",
+    level: "AAA",
+    definition: "Se proporciona información sobre la ubicación del usuario dentro de un conjunto de páginas web.",
+    purpose: "Ayuda a los usuarios a entender dónde están en un sitio web.",
+    howToMeet: [
+      "Proporciona breadcrumbs (migas de pan)",
+      "Indica la página actual en el menú de navegación",
+      "Proporciona un mapa del sitio con la ubicación actual marcada",
+      "Usa títulos de página que indican la ubicación"
+    ],
+    sufficientTechniques: [
+      { id: "G65", description: "Proporcionar un breadcrumb trail" },
+      { id: "G127", description: "Identificar la ubicación de una página web en un conjunto de páginas web" },
+      { id: "G128", description: "Indicar la ubicación actual dentro de barras de navegación" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.4.8", url: "https://www.w3.org/WAI/WCAG22/Understanding/location" }
+    ]
+  },
+  {
+    id: "link-purpose-link-only",
+    number: "2.4.9",
+    name: "Propósito de los enlaces (solo enlaces)",
+    level: "AAA",
+    definition: "Está disponible un mecanismo para permitir que el propósito de cada enlace se identifique solo con el texto del enlace, excepto cuando el propósito del enlace resultase ambiguo para los usuarios en general.",
+    purpose: "Permite a los usuarios entender el destino de los enlaces sin contexto adicional.",
+    howToMeet: [
+      "Usa texto de enlace descriptivo que tenga sentido por sí solo",
+      "Evita enlaces con el mismo texto que van a diferentes destinos",
+      "Incluye toda la información necesaria en el texto del enlace",
+      "No dependas del contexto circundante para entender el enlace"
+    ],
+    sufficientTechniques: [
+      { id: "G91", description: "Proporcionar texto de enlace que describa el propósito del enlace" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.4.9", url: "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only" }
+    ]
+  },
+  {
+    id: "section-headings",
+    number: "2.4.10",
+    name: "Encabezados de sección",
+    level: "AAA",
+    definition: "Los encabezados de sección se usan para organizar el contenido.",
+    purpose: "Facilita la navegación y comprensión del contenido.",
+    howToMeet: [
+      "Usa encabezados para dividir el contenido en secciones lógicas",
+      "Proporciona encabezados para todas las secciones de contenido",
+      "Usa una jerarquía de encabezados apropiada",
+      "Asegura que los encabezados describen el contenido de la sección"
+    ],
+    sufficientTechniques: [
+      { id: "G141", description: "Organizar una página usando encabezados" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.4.10", url: "https://www.w3.org/WAI/WCAG22/Understanding/section-headings" }
+    ]
+  },
+  {
+    id: "focus-appearance",
+    number: "2.4.13",
+    name: "Apariencia del foco",
+    level: "AAA",
+    definition: "Cuando el indicador de foco del teclado es visible, el área del indicador de foco es al menos tan grande como: el área de un perímetro de 2 píxeles CSS de grosor del componente sin foco, o el área de un contorno de 4 píxeles CSS de grosor a lo largo del borde más corto de la caja delimitadora mínima del componente sin foco, y el contraste del indicador de foco entre los colores en el estado con foco y sin foco es de al menos 3:1.",
+    purpose: "Asegura que el indicador de foco es claramente visible.",
+    howToMeet: [
+      "Proporciona un indicador de foco con al menos 2 píxeles de grosor",
+      "Asegura un contraste de al menos 3:1 para el indicador de foco",
+      "Usa un outline o border visible para el foco",
+      "Prueba la visibilidad del foco en diferentes fondos"
+    ],
+    sufficientTechniques: [
+      { id: "C40", description: "Crear un indicador de foco de dos colores para asegurar contraste suficiente" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.4.13", url: "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance" }
+    ]
+  },
+  {
+    id: "focus-not-obscured-enhanced",
+    number: "2.4.12",
+    name: "Foco no oscurecido (mejorado)",
+    level: "AAA",
+    definition: "Cuando un componente de interfaz de usuario recibe el foco del teclado, ninguna parte del componente está oculta por contenido creado por el autor.",
+    purpose: "Asegura que los elementos con foco son completamente visibles.",
+    howToMeet: [
+      "Asegura que elementos con foco nunca quedan parcialmente ocultos",
+      "Ajusta el scroll para mostrar completamente elementos con foco",
+      "Evita overlays que oculten cualquier parte de elementos con foco",
+      "Gestiona z-index para mantener elementos con foco visibles"
+    ],
+    sufficientTechniques: [
+      { id: "C43", description: "Usar CSS scroll-padding para desplazar contenido" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.4.12", url: "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 2.5 - Modalidades de entrada
+wcagData.principles[1].guidelines[4].criteria.push(
+  {
+    id: "target-size-enhanced",
+    number: "2.5.5",
+    name: "Tamaño del objetivo (mejorado)",
+    level: "AAA",
+    definition: "El tamaño del objetivo para entradas de puntero es de al menos 44 por 44 píxeles CSS excepto cuando: Equivalente, En línea, Control del agente de usuario, Esencial.",
+    purpose: "Facilita la activación de controles para personas con destreza limitada.",
+    howToMeet: [
+      "Asegura que los objetivos táctiles tienen al menos 44x44 píxeles CSS",
+      "Proporciona suficiente espacio entre objetivos táctiles",
+      "Usa padding generoso en elementos interactivos",
+      "Considera las necesidades de usuarios con temblores o precisión limitada"
+    ],
+    sufficientTechniques: [
+      { id: "C42", description: "Usar min-height y min-width para asegurar tamaños de objetivo suficientes" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.5.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced" }
+    ]
+  },
+  {
+    id: "concurrent-input-mechanisms",
+    number: "2.5.6",
+    name: "Mecanismos de entrada concurrentes",
+    level: "AAA",
+    definition: "El contenido web no restringe el uso de modalidades de entrada disponibles en una plataforma excepto cuando la restricción sea esencial, requerida para asegurar la seguridad del contenido, o requerida para respetar la configuración del usuario.",
+    purpose: "Permite a los usuarios cambiar entre diferentes métodos de entrada.",
+    howToMeet: [
+      "Soporta múltiples métodos de entrada simultáneamente",
+      "No bloquees teclado cuando se usa ratón o táctil",
+      "Permite cambiar entre entrada táctil y ratón libremente",
+      "No asumas un único método de entrada"
+    ],
+    sufficientTechniques: [
+      { id: "G226", description: "Proporcionar entrada de datos usando ambos teclado y otros dispositivos de entrada" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 2.5.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/concurrent-input-mechanisms" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 3.1 - Legible
+wcagData.principles[2].guidelines[0].criteria.push(
+  {
+    id: "unusual-words",
+    number: "3.1.3",
+    name: "Palabras inusuales",
+    level: "AAA",
+    definition: "Está disponible un mecanismo para identificar definiciones específicas de palabras o frases usadas de manera inusual o restringida, incluyendo modismos y jerga.",
+    purpose: "Ayuda a los usuarios a entender palabras usadas de manera no estándar.",
+    howToMeet: [
+      "Proporciona un glosario de términos",
+      "Usa el elemento dfn para definiciones",
+      "Proporciona definiciones inline para términos inusuales",
+      "Enlaza a definiciones cuando se usan términos especializados"
+    ],
+    sufficientTechniques: [
+      { id: "G101", description: "Proporcionar la definición de una palabra o frase usada de manera inusual o restringida" },
+      { id: "G55", description: "Enlazar a definiciones" },
+      { id: "G62", description: "Proporcionar un glosario" },
+      { id: "G70", description: "Proporcionar una función para buscar un diccionario en línea" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.1.3", url: "https://www.w3.org/WAI/WCAG22/Understanding/unusual-words" }
+    ]
+  },
+  {
+    id: "abbreviations",
+    number: "3.1.4",
+    name: "Abreviaturas",
+    level: "AAA",
+    definition: "Está disponible un mecanismo para identificar la forma expandida o significado de las abreviaturas.",
+    purpose: "Ayuda a los usuarios a entender abreviaturas y acrónimos.",
+    howToMeet: [
+      "Expande la abreviatura la primera vez que se usa",
+      "Proporciona un glosario de abreviaturas",
+      "Usa el elemento abbr con el atributo title",
+      "Enlaza abreviaturas a sus definiciones"
+    ],
+    sufficientTechniques: [
+      { id: "G102", description: "Proporcionar la expansión o explicación de una abreviatura" },
+      { id: "G55", description: "Enlazar a definiciones" },
+      { id: "G62", description: "Proporcionar un glosario" },
+      { id: "H28", description: "Proporcionar definiciones para abreviaturas usando el elemento abbr" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.1.4", url: "https://www.w3.org/WAI/WCAG22/Understanding/abbreviations" }
+    ]
+  },
+  {
+    id: "reading-level",
+    number: "3.1.5",
+    name: "Nivel de lectura",
+    level: "AAA",
+    definition: "Cuando el texto requiere habilidad de lectura más avanzada que el nivel de educación secundaria inferior después de eliminar nombres propios y títulos, se proporciona contenido suplementario, o una versión que no requiere habilidad de lectura más avanzada que el nivel de educación secundaria inferior.",
+    purpose: "Hace el contenido accesible para personas con dificultades de lectura.",
+    howToMeet: [
+      "Proporciona un resumen o versión simplificada del contenido",
+      "Usa lenguaje claro y simple",
+      "Proporciona ilustraciones para complementar el texto",
+      "Ofrece versiones en lenguaje sencillo para contenido complejo"
+    ],
+    sufficientTechniques: [
+      { id: "G86", description: "Proporcionar un resumen de texto que requiere habilidad de lectura menos avanzada" },
+      { id: "G103", description: "Proporcionar ilustraciones visuales, imágenes y símbolos para ayudar a explicar ideas, eventos y procesos" },
+      { id: "G79", description: "Proporcionar una versión hablada del texto" },
+      { id: "G153", description: "Hacer el texto más fácil de leer" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.1.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/reading-level" }
+    ]
+  },
+  {
+    id: "pronunciation",
+    number: "3.1.6",
+    name: "Pronunciación",
+    level: "AAA",
+    definition: "Está disponible un mecanismo para identificar la pronunciación específica de palabras donde el significado de las palabras, en contexto, es ambiguo sin conocer su pronunciación.",
+    purpose: "Ayuda a los usuarios a pronunciar correctamente palabras ambiguas.",
+    howToMeet: [
+      "Proporciona guías de pronunciación para palabras ambiguas",
+      "Usa notación fonética cuando sea necesario",
+      "Proporciona archivos de audio con la pronunciación correcta",
+      "Enlaza a diccionarios con pronunciación"
+    ],
+    sufficientTechniques: [
+      { id: "G120", description: "Proporcionar la pronunciación inmediatamente después de la palabra" },
+      { id: "G121", description: "Enlazar a pronunciaciones" },
+      { id: "G62", description: "Proporcionar un glosario que incluye pronunciación" },
+      { id: "G163", description: "Usar puntuación estándar de diacríticos que pueden desactivarse" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.1.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/pronunciation" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 3.2 - Predecible
+wcagData.principles[2].guidelines[1].criteria.push(
+  {
+    id: "change-on-request",
+    number: "3.2.5",
+    name: "Cambio a petición",
+    level: "AAA",
+    definition: "Los cambios de contexto son iniciados solo por petición del usuario o está disponible un mecanismo para desactivar tales cambios.",
+    purpose: "Previene cambios inesperados que pueden desorientar a los usuarios.",
+    howToMeet: [
+      "Solo inicia cambios de contexto cuando el usuario lo solicita explícitamente",
+      "Usa botones para iniciar cambios en lugar de cambios automáticos",
+      "Proporciona configuración para desactivar cambios automáticos",
+      "Advierte a los usuarios antes de cambios de contexto"
+    ],
+    sufficientTechniques: [
+      { id: "G80", description: "Proporcionar un botón de envío para iniciar un cambio de contexto" },
+      { id: "G200", description: "Abrir nuevas ventanas y pestañas solo cuando sea necesario" },
+      { id: "G201", description: "Dar a los usuarios advertencia avanzada cuando se abre una nueva ventana" }
+    ],
+    advisoryTechniques: [],
+    failures: [
+      { id: "F60", description: "Lanzar una nueva ventana cuando un usuario entra en un campo de texto sin advertencia previa" },
+      { id: "F61", description: "Lanzar una nueva ventana sin advertencia previa cuando se elimina el foco de un campo" }
+    ],
+    resources: [
+      { title: "Understanding 3.2.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request" }
+    ]
+  }
+);
+
+// Añadir criterios AAA a Pauta 3.3 - Entrada de datos asistida
+wcagData.principles[2].guidelines[2].criteria.push(
+  {
+    id: "help",
+    number: "3.3.5",
+    name: "Ayuda",
+    level: "AAA",
+    definition: "Está disponible ayuda sensible al contexto.",
+    purpose: "Proporciona asistencia a los usuarios cuando la necesitan.",
+    howToMeet: [
+      "Proporciona ayuda contextual para formularios complejos",
+      "Ofrece ejemplos de entrada correcta",
+      "Proporciona instrucciones detalladas cuando sea necesario",
+      "Incluye enlaces a ayuda relevante cerca de controles complejos"
+    ],
+    sufficientTechniques: [
+      { id: "G71", description: "Proporcionar un enlace de ayuda en cada página web" },
+      { id: "G193", description: "Proporcionar ayuda por un asistente en la página web" },
+      { id: "G194", description: "Proporcionar corrección ortográfica y sugerencias para entrada de texto" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.3.5", url: "https://www.w3.org/WAI/WCAG22/Understanding/help" }
+    ]
+  },
+  {
+    id: "error-prevention-all",
+    number: "3.3.6",
+    name: "Prevención de errores (todos)",
+    level: "AAA",
+    definition: "Para páginas web que requieren que el usuario envíe información, se cumple al menos uno de los siguientes: Reversible, Verificado, Confirmado.",
+    purpose: "Previene errores en todo tipo de envíos de información.",
+    howToMeet: [
+      "Permite a los usuarios revertir envíos",
+      "Proporciona una página de revisión antes de enviar",
+      "Requiere confirmación explícita para todos los envíos",
+      "Permite a los usuarios verificar y corregir información"
+    ],
+    sufficientTechniques: [
+      { id: "G164", description: "Proporcionar un período de tiempo después del envío cuando el usuario puede actualizar o cancelar" },
+      { id: "G98", description: "Proporcionar la capacidad de revisar y corregir respuestas antes del envío final" },
+      { id: "G155", description: "Proporcionar una casilla de verificación además del botón de envío" },
+      { id: "G168", description: "Solicitar confirmación para continuar con la acción seleccionada" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.3.6", url: "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-all" }
+    ]
+  },
+  {
+    id: "accessible-authentication-enhanced",
+    number: "3.3.9",
+    name: "Autenticación accesible (mejorado)",
+    level: "AAA",
+    definition: "No se usa una prueba de función cognitiva (como recordar una contraseña o resolver un rompecabezas) para ningún paso en un proceso de autenticación a menos que ese paso proporcione al menos uno de los siguientes: Alternativa, Mecanismo.",
+    purpose: "Elimina barreras cognitivas en la autenticación.",
+    howToMeet: [
+      "Proporciona alternativas a todas las pruebas cognitivas",
+      "Usa autenticación biométrica",
+      "Soporta gestores de contraseñas sin restricciones",
+      "Permite autenticación sin memoria o resolución de problemas"
+    ],
+    sufficientTechniques: [
+      { id: "G218", description: "Proporcionar un mecanismo de autenticación que no depende de una prueba de función cognitiva" }
+    ],
+    advisoryTechniques: [],
+    failures: [],
+    resources: [
+      { title: "Understanding 3.3.9", url: "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-enhanced" }
+    ]
+  }
+);
+
+// Exportar datos para uso en la aplicación
+// Total: 86 criterios (31 nivel A, 24 nivel AA, 31 nivel AAA)
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = wcagData;
+}
+
+// Hacer disponible globalmente para el navegador
+if (typeof window !== 'undefined') {
+  window.wcagData = wcagData;
+}

@@ -1,0 +1,19 @@
+# Configuración local de Kiro
+.kiro/
+
+# Configuración de VS Code
+.vscode/
+
+# Notas personales
+NOTAS_TECNICAS.md
+*.txt
+
+# Documentos PDF
+*.pdf
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
