@@ -2,6 +2,12 @@
 
 Aplicación web accesible para consultar todos los criterios de conformidad de las WCAG 2.2 (Web Content Accessibility Guidelines).
 
+## 🌐 Demo en Vivo
+
+**👉 [https://jmortizsilva.github.io/criterios-wcag/](https://jmortizsilva.github.io/criterios-wcag/)**
+
+Prueba la aplicación directamente en tu navegador sin necesidad de instalación.
+
 ## 🎯 Características Principales
 
 - ✅ **87 criterios WCAG 2.2** completos con información detallada
