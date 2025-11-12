@@ -351,3 +351,13 @@ Este proyecto es de código abierto y está disponible bajo la licencia MIT.
 ---
 
 **Nota**: Esta aplicación es una herramienta de consulta y no reemplaza la documentación oficial del W3C. Para implementaciones críticas, siempre consulta la especificación oficial.
+
+## Últimos cambios (resumen de mantenimiento)
+
+Estos cambios menores fueron aplicados el 12 de noviembre de 2025 para mejorar la consistencia y la experiencia de búsqueda:
+
+- 2025-11-12: Corregido el contador estático de resultados en `index.html` (86 → 87) para reflejar el número real de criterios.
+- 2025-11-12: Añadido un fallback en `js/app.js` que actualiza dinámicamente el contenido de `.results-count` durante la inicialización para evitar inconsistencias entre HTML estático y datos cargados.
+- 2025-11-12: Mejorada la función `highlightSearchMatch` en `js/search.js` para resaltar coincidencias ignorando diacríticos sin desalinear índices (mejora de resaltado con acentos).
+
+Si usas Git para desplegar este repositorio, revisa el `CHANGELOG.md` para más detalles y los comandos recomendados para crear una rama y subir los cambios.

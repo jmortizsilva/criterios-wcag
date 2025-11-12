@@ -26,6 +26,24 @@ function initializeApp() {
     
     // 4. Renderizar interfaz inicial
     const initialState = getState();
+    // Actualizar el contador estático en el HTML como comprobación/fallback
+    // Esto garantiza que el número mostrado coincide con los datos cargados
+    try {
+      const resultsCountEl = document.querySelector('.results-count');
+      if (resultsCountEl) {
+        const count = (initialState.filteredCriteria && Array.isArray(initialState.filteredCriteria))
+          ? initialState.filteredCriteria.length
+          : (initialState.allCriteria && Array.isArray(initialState.allCriteria))
+            ? initialState.allCriteria.length
+            : 0;
+        const countText = count === 1 ? 'criterio' : 'criterios';
+        resultsCountEl.innerHTML = `Mostrando <strong>${count}</strong> ${countText}`;
+      }
+    } catch (e) {
+      // No interrumpir la inicialización por un fallo menor al actualizar el DOM
+      console.warn('No se pudo actualizar el contador estático:', e);
+    }
+
     updateUI(initialState);
     console.log('✓ Interfaz renderizada con', initialState.filteredCriteria.length, 'criterios');
     
