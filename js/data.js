@@ -564,6 +564,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "Para información en movimiento, parpadeante, desplazándose o actualizándose automáticamente, se cumple lo siguiente: Movimiento, parpadeo, desplazamiento, Actualización automática.",
       purpose: "Permite a los usuarios leer contenido sin distracciones de movimiento o actualizaciones.",
+      queSignifica: "Si tienes contenido que se MUEVE, PARPADEA o se ACTUALIZA automáticamente (como carruseles, noticias en vivo, animaciones), el usuario DEBE poder pausarlo, detenerlo u ocultarlo.\n\n¿Por qué? Imagina intentar leer un texto mientras algo parpadea al lado. Para personas con:\n- TDAH o problemas de atención: El movimiento constante es una distracción imposible de ignorar\n- Lectores de pantalla: Necesitan tiempo para leer sin que el contenido cambie\n- Epilepsia fotosensible: Los parpadeos pueden provocar ataques\n- Problemas cognitivos: El movimiento dificulta la comprensión\n\nEXCEPCIONES:\n- Si el movimiento dura MENOS de 5 segundos, está bien\n- Si es esencial para la funcionalidad (ej: un medidor en tiempo real)\n\nEjemplo común: Un carrusel de noticias que cambia cada 3 segundos SIN controles para pausarlo = FALLA. Solución: Añade botones de play/pausa, o haz que se pause al pasar el ratón.",
       howToMeet: [
         "Proporciona un mecanismo para pausar contenido en movimiento",
         "Proporciona un mecanismo para detener actualizaciones automáticas",
@@ -602,6 +603,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "Las páginas web no contienen nada que destelle más de tres veces en un segundo, o el destello está por debajo de los umbrales de destello general y de destello rojo.",
       purpose: "Previene ataques epilépticos causados por contenido que destella.",
+      queSignifica: "NUNCA pongas contenido que DESTELLE más de 3 veces por segundo. Esto NO es negociable. Puede causar ataques epilépticos que son potencialmente MORTALES.\n\n¿Qué es un destello? Un cambio rápido entre colores muy contrastados (especialmente rojo) o entre luz y oscuridad.\n\nEjemplos PELIGROSOS:\n- Luces estroboscópicas en animaciones\n- Efectos de 'alarma' con parpadeos rojos rápidos\n- Transiciones rápidas entre negro y blanco\n- GIFs con destellos rápidos\n\nLa epilepsia fotosensible afecta aproximadamente al 3% de personas con epilepsia. Los destellos entre 15-20 Hz son los MÁS peligrosos.\n\nREGLA DE ORO: Si algo destella rápidamente, ELIMÍNALO o redúcelo a máximo 3 veces por segundo. Mejor aún: NO uses destellos en absoluto. Hay formas más elegantes de llamar la atención.\n\nHerramientas como PEAT (Photosensitive Epilepsy Analysis Tool) pueden analizar tu contenido para detectar destellos peligrosos.",
       howToMeet: [
         "Evita contenido que destelle más de tres veces por segundo",
         "Si usas destellos, asegúrate de que están por debajo de los umbrales",
@@ -637,6 +639,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "Existe un mecanismo para evitar bloques de contenido que se repiten en múltiples páginas web.",
       purpose: "Permite a usuarios de teclado y lectores de pantalla saltar contenido repetitivo.",
+      queSignifica: "Imagina tener que escuchar los mismos 50 enlaces del menú de navegación EN CADA PÁGINA antes de llegar al contenido que realmente quieres leer. Eso es lo que viven usuarios de lectores de pantalla sin este criterio.\n\n¿La solución? Proporciona un ATAJO para saltar bloques repetitivos (menú, header, sidebar) e ir directo al contenido principal.\n\nFormas de cumplirlo:\n1. **'Skip to main content' link**: Un enlace al inicio de la página que salta al contenido principal\n2. **Landmarks ARIA**: <main>, <nav>, <aside> permiten a lectores saltar entre secciones\n3. **Encabezados correctos**: <h1>, <h2>, etc. permiten navegar por estructura\n\nPrueba: Intenta navegar tu sitio SOLO con TAB. ¿Cuántas veces debes presionar TAB para llegar al contenido? Si son más de 3-4, necesitas un 'skip link'.\n\nEl enlace 'skip' puede ser invisible hasta recibir foco (para no molestar a usuarios de ratón), pero DEBE aparecer cuando recibe foco de teclado.",
       howToMeet: [
         "Proporciona enlaces de salto al contenido principal",
         "Usa encabezados para estructurar el contenido",
@@ -661,6 +664,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "Las páginas web tienen títulos que describen su tema o propósito.",
       purpose: "Ayuda a los usuarios a identificar y navegar entre páginas.",
+      queSignifica: "Cada página DEBE tener un <title> descriptivo y único. Parece obvio, pero ¿sabes cuántos sitios tienen 'Página sin título' o el mismo título en TODAS las páginas?\n\n¿Por qué importa tanto?\n- Lectores de pantalla lo ANUNCIAN primero al cargar la página\n- Aparece en pestañas del navegador (intenta distinguir 15 pestañas con 'Home')\n- Aparece en resultados de búsqueda\n- Se guarda en favoritos\n- Se usa en historial del navegador\n\nFormato recomendado: **Tema Específico - Sección - Nombre del Sitio**\n\nEjemplos:\n✓ 'Zapatillas Running Nike - Calzado - Tienda Deportiva'\n✗ 'Home'\n✗ 'Tienda Deportiva' (en todas las páginas)\n✗ 'Página 1'\n\nCONSEJO: Pon la información MÁS específica PRIMERO. Si alguien tiene 20 pestañas abiertas, solo verá las primeras palabras del título. 'Nike Air Max...' es más útil que 'Tienda Deportiva - Calzado - Nike...'.",
       howToMeet: [
         "Proporciona un elemento title descriptivo en cada página",
         "Usa títulos únicos para cada página",
@@ -686,6 +690,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "Si una página web puede navegarse de forma secuencial y las secuencias de navegación afectan al significado o funcionamiento, los componentes que pueden recibir el foco lo hacen en un orden que conserva el significado y la operabilidad.",
       purpose: "Asegura que la navegación por teclado sigue un orden lógico.",
+      queSignifica: "Cuando navegas con TAB, el foco debe moverse en un orden que TENGA SENTIDO. Si lees de izquierda a derecha, el foco debería seguir ese patrón, no saltar aleatoriamente por toda la página.\n\nPrueba simple: Presiona TAB repetidamente en tu página. ¿El orden tiene sentido? ¿O el foco salta del header al footer, luego a mitad de página, luego al sidebar?\n\nCausas comunes de orden roto:\n- Usar **position: absolute** o **flexbox/grid** sin cuidado (el orden visual ≠ orden HTML)\n- Usar **tabindex positivo** (tabindex='5', tabindex='3') - ¡NUNCA hagas esto!\n- JavaScript que inserta elementos dinámicamente sin pensar en el orden\n\nSOLUCIÓN: El orden del foco sigue el orden del HTML. Si tu HTML está bien estructurado, el orden del foco será correcto.\n\nUSO CORRECTO de tabindex:\n- tabindex='0': Añade al orden natural\n- tabindex='-1': Permite foco programático, NO por TAB\n\nSi tu diseño visual difiere del HTML, considera: ¿tu HTML está semánticamente ordenado?",
       howToMeet: [
         "Ordena los elementos en el HTML en el orden de lectura lógico",
         "No uses tabindex con valores positivos",
@@ -712,6 +717,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "El propósito de cada enlace puede determinarse solo con el texto del enlace o con el texto del enlace junto con su contexto del enlace determinado por software, excepto cuando el propósito del enlace resultase ambiguo para los usuarios en general.",
       purpose: "Ayuda a los usuarios a entender el destino de los enlaces sin necesidad de contexto adicional.",
+      queSignifica: "Los usuarios de lectores de pantalla pueden navegar escuchando una LISTA de todos los enlaces de la página. Imagina escuchar: 'clic aquí, clic aquí, más información, leer más, clic aquí, más información...'. ¿A dónde va cada enlace? IMPOSIBLE saberlo.\n\nEjemplos MALOS:\n✗ 'Haz clic aquí' (¿para qué?)\n✗ 'Más información' (¿sobre qué?)\n✗ 'Leer más' (¿qué cosa?)\n✗ 'Ver' (¿ver qué?)\n\nEjemplos BUENOS:\n✓ 'Descargar informe anual 2023 (PDF, 2MB)'\n✓ 'Ver política de privacidad'\n✓ 'Más información sobre envíos internacionales'\n\nSi el contexto es necesario, puede venir de:\n- El mismo párrafo que contiene el enlace\n- Un encabezado que precede al enlace\n- Una celda de tabla que contiene el enlace\n- El elemento de lista que contiene el enlace\n\nTRUCO: Si tienes múltiples 'Leer más', usa aria-label: <a href='...' aria-label='Leer más sobre accesibilidad web'>Leer más</a>",
       howToMeet: [
         "Usa texto de enlace descriptivo que tenga sentido fuera de contexto",
         "Evita texto de enlace genérico como 'clic aquí' o 'más información'",
@@ -749,6 +755,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "Toda la funcionalidad que usa gestos multipunto o basados en trazado para su operación puede operarse con un solo puntero sin un gesto basado en trazado, a menos que un gesto multipunto o basado en trazado sea esencial.",
       purpose: "Asegura que la funcionalidad es accesible para personas que no pueden realizar gestos complejos.",
+      queSignifica: "Si tu aplicación requiere PELLIZCAR para hacer zoom, DESLIZAR con dos dedos, o DIBUJAR formas, DEBES ofrecer una alternativa con UN SOLO TOQUE simple.\\n\\n¿Por qué? Personas con:\\n- Temblores o falta de coordinación motriz fina\\n- Uso de una sola mano\\n- Dispositivos de asistencia (puntero de boca, varilla)\\n- Artritis o movilidad reducida\\n\\n...NO pueden hacer gestos complejos.\\n\\nEjemplos de gestos COMPLEJOS:\\n- Pellizcar para zoom (usa + y - botones)\\n- Deslizar con 2 dedos para scroll horizontal (usa flechas o scrollbar)\\n- Arrastrar para reordenar (usa botones arriba/abajo)\\n- Dibujar forma específica para desbloquear (usa PIN o botón)\\n\\nEXCEPCIÓN: Si el gesto es ESENCIAL (ej: app para enseñar a firmar), está permitido. Pero piénsalo dos veces: ¿realmente es esencial o solo es más 'cool'?\\n\\nREGLA: Por cada gesto complejo, ofrece botones o controles simples que hagan lo mismo.",
       howToMeet: [
         "Proporciona alternativas de un solo toque para gestos multipunto",
         "Proporciona botones o controles para funcionalidad de arrastrar",
@@ -774,6 +781,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "Para funcionalidad que puede operarse usando un solo puntero, se cumple al menos uno de los siguientes: Sin evento Down, Abortar o Deshacer, Reversión Up, Esencial.",
       purpose: "Previene la activación accidental de controles.",
+      queSignifica: "Los controles NO deben activarse en el momento que PRESIONAS (mousedown/touchstart), sino cuando SUELTAS (mouseup/touchend). ¿Por qué? Porque permite CANCELAR.\\n\\nEscenario común: Vas a presionar un botón, pero tu dedo/ratón se resbala. Si el botón se activa al presionar, ya es tarde. Si se activa al soltar, puedes MOVER el puntero fuera del botón antes de soltar = cancelado.\\n\\nEsto beneficia a:\\n- Personas con temblores o control motor impreciso\\n- Usuarios de pantallas táctiles (fácil presionar sin querer)\\n- Personas que usan dispositivos de asistencia\\n\\nREGLA: Usa 'click' o 'mouseup', NO 'mousedown'\\n\\n✓ BIEN: button.addEventListener('click', ...);\\n✗ MAL: button.addEventListener('mousedown', ...);\\n\\nEXCEPCIÓN: Funciones donde down es esencial:\\n- Tocar teclas de piano virtual (necesita respuesta inmediata)\\n- Juegos de acción rápida\\n- Emular hardware específico\\n\\nPero incluso en juegos, considera permitir 'deshacer' o confirmar acciones críticas como 'eliminar personaje'.",
       howToMeet: [
         "Usa el evento mouseup o touchend en lugar de mousedown o touchstart",
         "Permite a los usuarios cancelar la acción moviendo el puntero fuera del control",
