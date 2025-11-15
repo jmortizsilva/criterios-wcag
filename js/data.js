@@ -51,6 +51,7 @@ wcagData.principles[0].guidelines.push({
       name: "Contenido no textual",
       level: "A",
       definition: "Todo el contenido no textual que se presenta al usuario tiene una alternativa textual que cumple el mismo propósito, excepto en las situaciones indicadas a continuación: controles e entrada, multimedia basado en el tiempo, test, sensorial, CAPTCHA, decoración, formato, invisible.",
+      queSignifica: "Es el criterio fundamental de la accesibilidad web. Si pones una imagen (<img>), un icono, una gráfica o cualquier elemento no textual, debes proporcionar un texto alternativo (normalmente con el atributo alt) que describa la información o función de esa imagen.\n\nEsto es vital para usuarios de lectores de pantalla (que oirán el texto alternativo) y para usuarios que bloquean imágenes (que verán el texto).\n\nSi la imagen es puramente decorativa (no aporta información ni tiene función, como un borde), el atributo alt debe estar presente pero vacío (alt=\"\"). Esto le dice al lector de pantalla que la ignore y no anuncie nada.",
       purpose: "Este criterio de conformidad ayuda a las personas que tienen dificultades para percibir el contenido visual. Las tecnologías de asistencia pueden leer en voz alta el texto alternativo, presentarlo visualmente o convertirlo a braille.",
       howToMeet: [
         "Utiliza el atributo alt en imágenes para proporcionar descripciones textuales",
@@ -58,6 +59,32 @@ wcagData.principles[0].guidelines.push({
         "Proporciona transcripciones para contenido de audio",
         "Describe gráficos y diagramas con texto alternativo detallado",
         "Marca las imágenes decorativas con alt vacío (alt=\"\")"
+      ],
+      ejemplos: [
+        {
+          tipo: "incorrecto",
+          titulo: "Imagen sin alt",
+          codigo: '<img src="logo.png">',
+          explicacion: "Lector de pantalla no sabe qué es la imagen"
+        },
+        {
+          tipo: "incorrecto",
+          titulo: "Alt genérico",
+          codigo: '<img src="grafico.png" alt="imagen">',
+          explicacion: "No describe la información del gráfico"
+        },
+        {
+          tipo: "correcto",
+          titulo: "Alt descriptivo",
+          codigo: '<img src="ventas.png" alt="Gráfico de barras mostrando aumento de ventas del 35% en Q3">',
+          explicacion: "Describe la información visual"
+        },
+        {
+          tipo: "correcto",
+          titulo: "Imagen decorativa",
+          codigo: '<img src="decoracion.png" alt="">',
+          explicacion: "Alt vacío para imagen puramente decorativa"
+        }
       ],
       sufficientTechniques: [
         { id: "G94", description: "Proporcionar alternativas textuales breves para contenido no textual que cumple el mismo propósito" },
@@ -97,11 +124,26 @@ wcagData.principles[0].guidelines.push({
       name: "Solo audio y solo vídeo (grabado)",
       level: "A",
       definition: "Para medios de solo audio y solo vídeo grabados, se cumple lo siguiente, excepto cuando el audio o el vídeo es un medio alternativo al texto y está claramente identificado como tal: Solo audio grabado: Se proporciona una alternativa para los medios tempodependientes que presenta información equivalente. Solo vídeo grabado: Se proporciona una alternativa para los medios tempodependientes o una pista de audio que presenta información equivalente.",
+      queSignifica: "Este criterio cubre los medios que solo tienen una pista (o audio o vídeo), pero no ambas.\n\n• Si es un podcast (solo audio): Debes proporcionar una transcripción textual. Esto ayuda a personas sordas o con dificultades auditivas.\n\n• Si es un vídeo mudo (solo vídeo): Debes proporcionar una descripción textual o una pista de audio que describa lo que ocurre. Esto ayuda a personas ciegas.",
       purpose: "Este criterio ayuda a las personas sordas o con dificultades auditivas a acceder a información en presentaciones de solo audio, y a personas ciegas o con baja visión a acceder a información en presentaciones de solo vídeo.",
       howToMeet: [
         "Proporciona transcripciones de texto para contenido de solo audio",
         "Proporciona descripciones de audio o transcripciones para contenido de solo vídeo",
         "Asegúrate de que las alternativas incluyen toda la información importante"
+      ],
+      ejemplos: [
+        {
+          tipo: "correcto",
+          titulo: "Podcast con transcripción",
+          codigo: '<audio src="podcast.mp3" controls></audio>\\n<details><summary>Transcripción</summary><p>Hoy hablamos de...</p></details>',
+          explicacion: "Transcripción disponible para personas sordas"
+        },
+        {
+          tipo: "correcto",
+          titulo: "Vídeo mudo con audiodescripción",
+          codigo: '<video src="tutorial-mudo.mp4" controls></video>\\n<audio src="audiodescripcion.mp3" controls></audio>',
+          explicacion: "Audio describe las acciones visuales"
+        }
       ],
       sufficientTechniques: [
         { id: "G158", description: "Proporcionar una alternativa para medios tempodependientes de solo audio" },
@@ -124,6 +166,7 @@ wcagData.principles[0].guidelines.push({
       name: "Subtítulos (grabado)",
       level: "A",
       definition: "Se proporcionan subtítulos para todo el contenido de audio grabado dentro de contenido multimedia sincronizado, excepto cuando el contenido multimedia es un medio alternativo al texto y está claramente identificado como tal.",
+      queSignifica: "Si tienes un vídeo grabado que tiene audio (como una entrevista, una película, un vídeo de marketing), debe tener subtítulos sincronizados.\n\nLos subtítulos (captions en inglés) no solo transcriben el diálogo, sino también los sonidos importantes (Ej: '[Música tensa]', '[Portazo]', '[Risas]').\n\nImportante: Los subtítulos generados automáticamente (como los de YouTube) no son suficientes para cumplir este criterio, ya que suelen tener errores. Deben ser revisados y corregidos por un humano.",
       purpose: "Los subtítulos permiten a las personas sordas o con dificultades auditivas ver el contenido multimedia sincronizado. Los subtítulos proporcionan la parte de audio del contenido a través de texto.",
       howToMeet: [
         "Proporciona subtítulos sincronizados para todo el contenido de vídeo con audio",
@@ -153,6 +196,7 @@ wcagData.principles[0].guidelines.push({
       name: "Audiodescripción o medio alternativo (grabado)",
       level: "A",
       definition: "Se proporciona una alternativa para los medios tempodependientes o una audiodescripción del contenido de vídeo grabado para los contenidos multimedia sincronizados, excepto cuando el contenido multimedia es un medio alternativo al texto y está claramente identificado como tal.",
+      queSignifica: "Este criterio es para personas ciegas o con baja visión. Si un vídeo grabado tiene información visual que no se explica en el audio original (por ejemplo: un personaje pone los ojos en blanco, un gráfico aparece en pantalla, cambia la escena), esa información debe proporcionarse.\n\nTienes dos opciones para Nivel A:\n\n1. Audiodescripción: Añadir una pista de audio separada donde un narrador describe las acciones visuales en las pausas naturales del diálogo.\n\n2. Medio Alternativo (Transcripción descriptiva): Proporcionar un documento de texto que describa tanto el audio como lo visual.",
       purpose: "Proporciona acceso a la información visual en contenido multimedia sincronizado para personas ciegas o con baja visión.",
       howToMeet: [
         "Proporciona audiodescripción que describe las acciones, personajes, cambios de escena y texto en pantalla",
@@ -179,6 +223,7 @@ wcagData.principles[0].guidelines.push({
       name: "Subtítulos (en directo)",
       level: "AA",
       definition: "Se proporcionan subtítulos para todo el contenido de audio en directo dentro de contenido multimedia sincronizado.",
+      queSignifica: "Es similar al criterio 1.2.2, pero para contenido en directo (live streaming). Si emites un webinar, un evento deportivo o una rueda de prensa en directo, debes proporcionar subtítulos en tiempo real.\n\nEsto generalmente requiere servicios de 'estenotipia en tiempo real' (CART, en inglés) o plataformas de streaming que integren herramientas de reconocimiento de voz automático (ASR), aunque la precisión de estas últimas puede variar.",
       purpose: "Permite a las personas sordas o con dificultades auditivas ver presentaciones en tiempo real, como transmisiones web, videoconferencias y eventos en vivo.",
       howToMeet: [
         "Proporciona subtítulos en tiempo real para contenido en directo",
@@ -206,6 +251,7 @@ wcagData.principles[0].guidelines.push({
       name: "Audiodescripción (grabado)",
       level: "AA",
       definition: "Se proporciona audiodescripción para todo el contenido de vídeo grabado dentro de contenido multimedia sincronizado.",
+      queSignifica: "Este criterio eleva el Nivel A (1.2.3). En Nivel A, podías elegir entre audiodescripción O una transcripción descriptiva.\n\nEn Nivel AA, la opción de la transcripción desaparece. Debes proporcionar una pista de audiodescripción sincronizada con el vídeo.\n\nLa audiodescripción debe incluir descripciones de acciones, lenguaje corporal, expresiones faciales y cambios de escena importantes que no se mencionan en el audio original.",
       purpose: "Proporciona acceso a personas ciegas o con baja visión a la información visual en vídeo que no está disponible en la pista de audio predeterminada.",
       howToMeet: [
         "Proporciona una pista de audiodescripción que describe elementos visuales importantes",
