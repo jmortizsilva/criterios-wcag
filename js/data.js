@@ -1656,11 +1656,26 @@ wcagData.principles[0].guidelines[1].criteria.push(
     name: "Lengua de señas (grabado)",
     level: "AAA",
     definition: "Se proporciona interpretación en lengua de señas para todo el contenido de audio grabado dentro de contenido multimedia sincronizado.",
+    queSignifica: "Este criterio es MÁS ALLÁ de subtítulos (criterio 1.2.2). Muchas personas sordas tienen la **lengua de señas como primer idioma** (no el español escrito).\n\nSubtítulos en texto pueden ser difíciles de leer para quienes piensan en lengua de señas. Este criterio AAA exige INTÉRPRETE DE LENGUA DE SEÑAS visible en el vídeo.\n\n**Diferencia con subtítulos**: Subtítulos = texto. Lengua de señas = vídeo del intérprete.\n\n**Beneficia a**: Personas sordas cuyo primer idioma es lengua de señas.",
     purpose: "Proporciona acceso a personas sordas cuyo primer idioma es la lengua de señas.",
     howToMeet: [
       "Proporciona un intérprete de lengua de señas en el vídeo",
       "Proporciona una versión alternativa del vídeo con lengua de señas",
       "Asegura que el intérprete es claramente visible"
+    ],
+    ejemplos: [
+      {
+        tipo: "correcto",
+        titulo: "Vídeo con intérprete en recuadro",
+        codigo: '<video src="conferencia.mp4"></video>\n<!-- Vídeo incluye recuadro con intérprete de lengua de señas -->',
+        explicacion: "Intérprete visible simultáneamente con el contenido"
+      },
+      {
+        tipo: "correcto",
+        titulo: "Versión alternativa con intérprete",
+        codigo: '<video src="video.mp4"></video>\n<a href="video-lengua-senas.mp4">Ver versión con lengua de señas</a>',
+        explicacion: "Versión separada para usuarios que prefieren lengua de señas"
+      }
     ],
     sufficientTechniques: [
       { id: "G54", description: "Incluir un intérprete de lengua de señas en el flujo de vídeo" },
@@ -1678,11 +1693,20 @@ wcagData.principles[0].guidelines[1].criteria.push(
     name: "Audiodescripción extendida (grabado)",
     level: "AAA",
     definition: "Cuando las pausas en el audio de primer plano son insuficientes para permitir que las audiodescripciones transmitan el sentido del vídeo, se proporciona audiodescripción extendida para todo el contenido de vídeo grabado en contenido multimedia sincronizado.",
+    queSignifica: "Eleva el criterio 1.2.3/1.2.5 (Audiodescripción nivel A/AA).\n\nEn AA: Audiodescripción solo en pausas naturales del diálogo.\nEn AAA: Si no hay pausas suficientes, **PAUSA EL VÍDEO** para añadir descripción más larga.\n\n**Ejemplo**: Escena de acción continua sin pausas → Vídeo se pausa automáticamente, narrador describe, luego continúa.\n\n**Diferencia con AA**: AA acepta descripciones rápidas. AAA permite pausar para descripciones completas.",
     purpose: "Proporciona descripciones más completas cuando las pausas naturales son insuficientes.",
     howToMeet: [
       "Pausa el vídeo para insertar descripciones más largas",
       "Proporciona una versión extendida del vídeo con pausas para descripciones",
       "Asegura que las descripciones cubren toda la información visual importante"
+    ],
+    ejemplos: [
+      {
+        tipo: "correcto",
+        titulo: "Vídeo con pausas para audiodescripción",
+        codigo: '<video controls>\n  <source src="video-audiodescripcion-extendida.mp4">\n  <!-- Vídeo se pausa automáticamente para descripción -->\n</video>',
+        explicacion: "Vídeo incluye pausas automáticas para describir acción visual"
+      }
     ],
     sufficientTechniques: [
       { id: "G8", description: "Proporcionar un vídeo con audiodescripción extendida" }
@@ -1699,11 +1723,20 @@ wcagData.principles[0].guidelines[1].criteria.push(
     name: "Medio alternativo (grabado)",
     level: "AAA",
     definition: "Se proporciona una alternativa para los medios tempodependientes para todo el contenido multimedia sincronizado grabado y para todo el contenido de solo vídeo grabado.",
+    queSignifica: "**Transcripción descriptiva completa** de TODO el vídeo (audio + visual).\n\n**Diferencia con subtítulos**: Subtítulos = solo diálogo. Transcripción descriptiva = diálogo + acciones visuales + contexto.\n\nEjemplo: \"[María entra a la sala, mira el reloj nerviosamente] MARÍA: ¿Llego tarde? [Pedro se ríe] PEDRO: No, justo a tiempo.\"\n\n**Beneficia a**: Personas sordociegas (leen Braille), quienes prefieren leer vs ver vídeo.",
     purpose: "Proporciona acceso completo a información en formatos alternativos.",
     howToMeet: [
       "Proporciona una transcripción completa del contenido multimedia",
       "Incluye descripciones de audio y visual en la transcripción",
       "Proporciona la transcripción cerca del contenido multimedia"
+    ],
+    ejemplos: [
+      {
+        tipo: "correcto",
+        titulo: "Transcripción descriptiva completa",
+        codigo: '<video src="tutorial.mp4"></video>\n<details><summary>Transcripción descriptiva</summary>\n<p>[Pantalla muestra editor de código] INSTRUCTOR: Hoy vamos a aprender... [Hace clic en botón Ejecutar]</p>\n</details>',
+        explicacion: "Transcripción incluye diálogo y acciones visuales"
+      }
     ],
     sufficientTechniques: [
       { id: "G69", description: "Proporcionar una alternativa para medios tempodependientes" },
@@ -1721,11 +1754,20 @@ wcagData.principles[0].guidelines[1].criteria.push(
     name: "Solo audio (en directo)",
     level: "AAA",
     definition: "Se proporciona una alternativa para los medios tempodependientes que presenta información equivalente para contenido de solo audio en directo.",
+    queSignifica: "Para transmisiones de **solo audio en directo** (podcasts live, radio por internet, audioconferencias), debes proporcionar **subtitulado/transcripción en tiempo real**.\n\nEs el equivalente en directo del criterio 1.2.1 (contenido grabado).\n\nEjemplo: Podcast en vivo → Transcripción en tiempo real (CART: Communication Access Realtime Translation).\n\n**Beneficia a**: Personas sordas que siguen eventos en directo.",
     purpose: "Proporciona acceso a contenido de audio en directo para personas sordas.",
     howToMeet: [
       "Proporciona subtítulos en tiempo real para audio en directo",
       "Proporciona una transcripción en tiempo real",
       "Usa servicios de subtitulado en vivo"
+    ],
+    ejemplos: [
+      {
+        tipo: "correcto",
+        titulo: "Podcast en vivo con transcripción tiempo real",
+        codigo: '<audio src="stream-live.mp3" controls></audio>\n<div role="region" aria-live="polite" aria-label="Transcripción en tiempo real">\n  <p>[Texto transcrito automáticamente...]</p>\n</div>',
+        explicacion: "Transcripción sincronizada con audio en directo"
+      }
     ],
     sufficientTechniques: [
       { id: "G151", description: "Proporcionar un enlace a una transcripción de texto de un archivo de audio preparado" },
