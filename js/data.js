@@ -1433,6 +1433,7 @@ wcagData.principles[1].guidelines[3].criteria.push(
     level: "AA",
     definition: "Cuando un componente de interfaz de usuario recibe el foco del teclado, el componente no está completamente oculto debido a contenido creado por el autor.",
     purpose: "Asegura que los usuarios de teclado pueden ver el elemento que tiene el foco.",
+    queSignifica: "Cuando navegas con TAB, el elemento con foco NO puede quedar tapado por headers sticky, footers, modales, o cualquier contenido que hayas creado.\n\nProblema común: Header sticky que tapa el elemento enfocado cuando haces scroll. Usuario presiona TAB, el foco se mueve... pero ¡no ve dónde! Está debajo del header.\n\nSolución:\n- Usa scroll-padding-top para compensar headers sticky\n- Ajusta scroll automáticamente cuando elemento recibe foco\n- Asegúrate que modales no tapan elementos con foco\n\nCódigo:\nhtml {\n  scroll-padding-top: 80px; /* altura del header sticky */\n}\n\nNivel AA: Puede estar PARCIALMENTE oculto (mínimo una parte visible)\nNivel AAA (2.4.12): Debe estar COMPLETAMENTE visible\n\nPrueba: Navega con TAB por toda tu página. ¿Siempre ves el elemento enfocado? ¿O a veces desaparece bajo el header?",
     howToMeet: [
       "Asegura que elementos con foco no quedan ocultos por contenido sticky",
       "Ajusta el scroll para que elementos con foco sean visibles",
@@ -1459,6 +1460,7 @@ wcagData.principles[1].guidelines[4].criteria.push(
     level: "AA",
     definition: "El tamaño del objetivo para entradas de puntero es de al menos 24 por 24 píxeles CSS, excepto cuando: Espaciado, Equivalente, En línea, Control del agente de usuario, Esencial.",
     purpose: "Facilita la activación de controles para personas con destreza limitada.",
+    queSignifica: "Botones, enlaces, y áreas clicables deben tener MÍNIMO 24x24px. Personas con temblores, artritis, o poca precisión necesitan objetivos grandes.\n\nNuevo en WCAG 2.2 (nivel AA): 24x24px mínimo\nRecomendación general: 44x44px (nivel AAA anterior)\n\nProblemas comunes:\n✗ Iconos de 16x16px sin padding\n✗ Enlaces 'X' para cerrar modal (12x12px)\n✗ Botones de redes sociales pequeños\n✗ Checkboxes/radios de 16x16px\n\nSoluciones:\n✓ Añade padding para aumentar área clicable\n✓ Usa min-width y min-height\n✓ Aumenta tamaño de iconos\n\nCódigo:\nbutton {\n  min-width: 24px;\n  min-height: 24px;\n  padding: 8px; /* añade más área */\n}\n\nEXCEPCIONES:\n- Texto inline (enlaces en párrafos)\n- Espacio suficiente alrededor (24px de separación)\n- Controles del navegador (no modificas)\n- Esencial (firma digital)",
     howToMeet: [
       "Asegura que los objetivos táctiles tienen al menos 24x24 píxeles CSS",
       "Proporciona suficiente espacio entre objetivos táctiles",
@@ -1481,6 +1483,7 @@ wcagData.principles[1].guidelines[4].criteria.push(
     level: "AA",
     definition: "Toda funcionalidad que usa un movimiento de arrastre para su operación puede lograrse con un solo puntero sin arrastrar, a menos que arrastrar sea esencial o la funcionalidad esté determinada por el agente de usuario y no modificada por el autor.",
     purpose: "Permite a personas que no pueden realizar movimientos de arrastre usar la funcionalidad.",
+    queSignifica: "Si tienes funcionalidad de ARRASTRAR (drag & drop), DEBES ofrecer alternativa sin arrastrar. Personas con temblores, una sola mano, o dispositivos de asistencia NO pueden arrastrar.\n\nFuncionalidades que necesitan alternativa:\n✗ Reordenar lista arrastrando → Añade botones ↑ ↓\n✗ Slider solo arrastrando → Añade +/- o campo numérico\n✗ Mover tarjetas entre columnas → Añade botón 'Mover a...'\n✗ Dibujar en canvas arrastrando → Añade alternativa con clicks\n\nBIEN:\n✓ Slider con botones +/- además de arrastre\n✓ Lista con botones para reordenar\n✓ Menú contextual 'Mover a otra columna'\n\nEXCEPCIÓN: Si arrastrar es ESENCIAL (app de dibujo, juego donde el movimiento es el objetivo). Pero piénsalo: ¿realmente es esencial?\n\nNuevo en WCAG 2.2. Muchos sitios con drag & drop fallan.",
     howToMeet: [
       "Proporciona botones o controles alternativos para funcionalidad de arrastrar",
       "Permite reordenar elementos con botones arriba/abajo",
@@ -1507,6 +1510,7 @@ wcagData.principles[2].guidelines[0].criteria.push(
     level: "AA",
     definition: "El idioma de cada pasaje o frase en el contenido puede determinarse por software excepto para nombres propios, términos técnicos, palabras de idioma indeterminado y palabras o frases que se han convertido en parte del lenguaje vernáculo del texto inmediatamente circundante.",
     purpose: "Permite a los lectores de pantalla pronunciar correctamente palabras en diferentes idiomas.",
+    queSignifica: "Si tienes texto en OTRO IDIOMA dentro de tu página, marca ese fragmento con el atributo lang correspondiente. Así el lector de pantalla cambiará la pronunciación.\\n\\nEjemplo:\\n<p>El concepto de <span lang='fr'>déjà vu</span> es fascinante.</p>\\n<blockquote lang='en'>\\n  To be or not to be, that is the question.\\n</blockquote>\\n\\nSin lang: El lector intentará pronunciar francés con fonología española = incomprensible.\\n\\nNO necesitas marcar:\\n- Nombres propios (\"Paris\", \"London\")\\n- Términos técnicos (\"software\", \"hardware\")\\n- Préstamos lingüísticos ya adoptados (\"café\", \"déjà vu\" si es común)\\n\\nSÍ necesitas marcar:\\n- Citas en otro idioma\\n- Párrafos completos en otro idioma\\n- Frases extranjeras no adoptadas\\n\\nSitios multilingües: cada página tiene lang en <html>, pero secciones en otros idiomas llevan lang específico.",
     howToMeet: [
       "Usa el atributo lang en elementos que contienen texto en un idioma diferente",
       "Marca frases o párrafos en idiomas extranjeros",
@@ -1533,6 +1537,7 @@ wcagData.principles[2].guidelines[1].criteria.push(
     level: "AA",
     definition: "Los mecanismos de navegación que se repiten en múltiples páginas web dentro de un conjunto de páginas web ocurren en el mismo orden relativo cada vez que se repiten, a menos que el usuario inicie un cambio.",
     purpose: "Ayuda a los usuarios a localizar funcionalidad de navegación repetida más fácilmente.",
+    queSignifica: "El ORDEN de tu menú de navegación debe ser CONSISTENTE en todas las páginas. No reordenes los items.\n\nMAL:\nPágina 1: [Inicio] [Productos] [Servicios] [Contacto]\nPágina 2: [Inicio] [Servicios] [Productos] [Contacto] ← ¡Orden cambiado!\n\nBIEN:\nTodas las páginas: [Inicio] [Productos] [Servicios] [Contacto]\n\nEsto aplica a:\n- Menú principal\n- Menú lateral\n- Enlaces en footer\n- Breadcrumbs\n- Cualquier navegación repetida\n\nLa POSICIÓN también debe ser consistente (siempre arriba, siempre a la izquierda, etc.).\n\n¿Por qué? Personas con problemas cognitivos dependen de la MEMORIA MUSCULAR. Si 'Contacto' está siempre en 4ta posición, aprenden eso. Si cambia, se confunden.\n\nEXCEPCIÓN: Usuario cambia el orden (ej: configuración de accesibilidad personalizada).",
     howToMeet: [
       "Mantén el menú de navegación en la misma posición en todas las páginas",
       "Mantén el orden de los elementos del menú consistente",
@@ -1557,6 +1562,7 @@ wcagData.principles[2].guidelines[1].criteria.push(
     level: "AA",
     definition: "Los componentes que tienen la misma funcionalidad dentro de un conjunto de páginas web se identifican de manera coherente.",
     purpose: "Ayuda a los usuarios a reconocer funcionalidad consistente en diferentes páginas.",
+    queSignifica: "Si un icono/botón hace LO MISMO en diferentes páginas, usa la MISMA etiqueta/icono/texto alt.\n\nMAL:\nPágina 1: Botón 'Buscar' con icono de lupa\nPágina 2: Botón 'Encontrar' con icono de lupa ← Mismo icono, diferente texto\nPágina 3: Icono de lupa con alt='Buscar productos' ← Texto alt diferente\n\nBIEN:\nTodas las páginas: Icono de lupa, aria-label='Buscar', tooltip='Buscar'\n\nEsto aplica a:\n- Iconos con misma función (lupa siempre = buscar)\n- Botones repetidos (guardar, cancelar, etc.)\n- Enlaces similares (inicio, ayuda)\n\nNO significa que TODO 'Buscar' sea idéntico. Buscar productos ≠ Buscar en foro. Pero SI buscan productos, usa mismo texto.\n\nImportancia: Usuarios aprenden que '🔍 = Buscar'. Si cambias a '🔍 = Encontrar', confundes.",
     howToMeet: [
       "Usa el mismo texto de etiqueta para controles con la misma función",
       "Usa los mismos iconos para funciones similares",
@@ -1581,6 +1587,7 @@ wcagData.principles[2].guidelines[1].criteria.push(
     level: "AA",
     definition: "Si una página web contiene cualquiera de los siguientes mecanismos de ayuda, y esos mecanismos se repiten en múltiples páginas web dentro de un conjunto de páginas web, ocurren en el mismo orden relativo a otro contenido de página, a menos que el usuario inicie un cambio: Datos de contacto humano, Mecanismo de autoayuda.",
     purpose: "Ayuda a los usuarios a encontrar ayuda de manera consistente en todo el sitio.",
+    queSignifica: "Si ofreces AYUDA (chat, email, teléfono, FAQ), coloca el enlace/botón en la MISMA ubicación en todas las páginas.\n\nEjemplo:\nTodas las páginas: Botón 'Ayuda' en esquina inferior derecha + enlace 'Contacto' en footer\n\nMAL: A veces ayuda arriba a la derecha, a veces abajo a la izquierda.\n\nNuevo en WCAG 2.2. Muy importante para personas con problemas cognitivos que necesitan encontrar ayuda rápido cuando se pierden.\n\nAplica a:\n- Datos de contacto humano (email, teléfono, chat en vivo)\n- Autoayuda (FAQ, chatbot, tutoriales)\n\nNO aplica a: Ayuda contextual específica de cada página (eso puede variar).\n\nBuenas prácticas:\n- Botón de chat flotante siempre en mismo lugar\n- Enlace 'Contacto' siempre en footer\n- Icono '❓ Ayuda' siempre en header",
     howToMeet: [
       "Coloca enlaces de ayuda en la misma ubicación en todas las páginas",
       "Mantén el orden de opciones de ayuda consistente",
@@ -1607,6 +1614,7 @@ wcagData.principles[2].guidelines[2].criteria.push(
     level: "AA",
     definition: "Si se detecta automáticamente un error de entrada y se conocen sugerencias para la corrección, entonces las sugerencias se proporcionan al usuario, a menos que ponga en riesgo la seguridad o el propósito del contenido.",
     purpose: "Ayuda a los usuarios a corregir errores proporcionando orientación específica.",
+    queSignifica: "No solo digas QUÉ está mal, di CÓMO arreglarlo. Proporciona SUGERENCIAS específicas.\n\nMAL:\n'Email inválido' ← Qué está mal, pero no cómo arreglarlo\n\nBIEN:\n'Email inválido: debe contener @. Ejemplo: usuario@ejemplo.com'\n\nMás ejemplos:\n✗ 'Formato incorrecto' → ✓ 'Fecha debe ser DD/MM/AAAA. Ejemplo: 15/03/2024'\n✗ 'Contraseña débil' → ✓ 'Contraseña debe tener: 8+ caracteres, 1 mayúscula, 1 número'\n✗ 'Valor no permitido' → ✓ 'Selecciona uno de: opción1, opción2, opción3'\n\nEXCEPCIÓN SEGURIDAD:\nNO digas 'Usuario no existe' vs 'Contraseña incorrecta' → riesgo de seguridad\nDi solo: 'Usuario o contraseña incorrectos'\n\nFormatos complejos: Muestra EJEMPLO de entrada correcta.\n\nEsto va MÁS ALLÁ de 3.3.1 (identificar error). Este requiere ayudar a CORREGIRLO.",
     howToMeet: [
       "Proporciona sugerencias específicas para corregir errores",
       "Indica el formato correcto cuando la entrada no es válida",
@@ -1633,6 +1641,7 @@ wcagData.principles[2].guidelines[2].criteria.push(
     level: "AA",
     definition: "Para páginas web que causan que ocurran compromisos legales o transacciones financieras para el usuario, que modifican o eliminan datos controlables por el usuario en sistemas de almacenamiento de datos, o que envían respuestas de prueba del usuario, se cumple al menos uno de los siguientes: Reversible, Verificado, Confirmado.",
     purpose: "Previene errores costosos en transacciones importantes.",
+    queSignifica: "Para acciones IMPORTANTES (compras, borrar datos, contratos), DEBES proporcionar UNA de estas 3 opciones:\n\n1. REVERSIBLE: Permitir deshacer (ej: 'Cancelar pedido en 1 hora')\n2. VERIFICADO: Página de revisión antes de confirmar ('Revisa tu pedido')\n3. CONFIRMADO: Checkbox + confirmación ('[✓] He leído los términos' + '¿Confirmas compra?')\n\nEjemplos:\n✓ Checkout: Página 'Revisa pedido' antes de pagar\n✓ Borrar cuenta: Diálogo '¿Seguro que quieres borrar tu cuenta? Escribe BORRAR para confirmar'\n✓ Exámenes: 'Revisa respuestas' antes de enviar\n✓ Transferencia: 'Confirma: enviar $500 a Juan Pérez'\n\nNO aplica a:\n- Ediciones reversibles (guardar borrador)\n- Acciones triviales (cambiar color de tema)\n\nProblema común: Botón 'Eliminar' sin confirmación. Un clic accidental = datos perdidos.",
     howToMeet: [
       "Permite a los usuarios revertir envíos",
       "Proporciona una página de revisión antes de enviar",
@@ -1659,6 +1668,7 @@ wcagData.principles[2].guidelines[2].criteria.push(
     level: "AA",
     definition: "La información previamente ingresada por o proporcionada al usuario que se requiere ingresar nuevamente en el mismo proceso se auto-completa o está disponible para que el usuario la seleccione, excepto cuando: Es esencial volver a ingresar la información, La información es requerida para asegurar la seguridad del contenido, La información previamente ingresada ya no es válida.",
     purpose: "Reduce la carga cognitiva al evitar que los usuarios ingresen la misma información múltiples veces.",
+    queSignifica: "NO pidas la MISMA información DOS VECES en el mismo proceso. Autocómpleta o permite seleccionar.\n\nMAL (proceso de compra multi-paso):\nPaso 1: Pide dirección de envío\nPaso 3: Pide dirección de facturación (vuelve a pedir dirección) ← MAL\n\nBIEN:\nPaso 3: [✓] 'Usar misma dirección que envío' (prechecked)\nO: Dropdown con direcciones ya ingresadas\n\nOtro ejemplo:\nFormulario de registro: Pide email\nDespues: Pide 'Confirmar email' ← Permitir copiar/pegar (no bloquees paste!)\n\nNuevo en WCAG 2.2. Beneficia a personas con:\n- Problemas de memoria\n- Dislexia (reescribir = más errores)\n- Problemas motores (teclear cansa)\n\nEXCEPCIONES:\n- Reescribir contraseña (seguridad)\n- Datos que cambiaron desde el paso anterior\n- Esencial verificar que recuerdas (ej: preguntas de seguridad)",
     howToMeet: [
       "Usa autocompletado para campos previamente ingresados",
       "Proporciona opciones para seleccionar información previamente ingresada",
@@ -1681,6 +1691,7 @@ wcagData.principles[2].guidelines[2].criteria.push(
     level: "AA",
     definition: "No se usa una prueba de función cognitiva (como recordar una contraseña o resolver un rompecabezas) para ningún paso en un proceso de autenticación a menos que ese paso proporcione al menos uno de los siguientes: Alternativa, Mecanismo, Reconocimiento de objeto, Contenido personal.",
     purpose: "Permite a personas con discapacidades cognitivas autenticarse sin barreras innecesarias.",
+    queSignifica: "NO fuerces a usuarios a RECORDAR cosas para autenticarse. Permite copiar/pegar, gestores de contraseñas, biometría.\n\nProblemas comunes:\n✗ Bloquear copiar/pegar en campos de contraseña ← ¡NO!\n✗ CAPTCHAs imposibles sin alternativa accesible\n✗ 'Escribe el 3er carácter de tu contraseña' (test de memoria)\n✗ Preguntas de seguridad que requieren recordar respuestas exactas\n\nBIEN:\n✓ Permitir gestores de contraseñas (autofill)\n✓ Autenticación biométrica (huella, Face ID)\n✓ Enlaces mágicos por email\n✓ Permitir copiar/pegar\n✓ CAPTCHA con alternativa de audio\n✓ Autenticación de dos factores con múltiples opciones\n\nNuevo en WCAG 2.2. Nivel AA es 'MÍNIMO' (permite copiar/pegar). Nivel AAA (3.3.9) es más estricto (sin tests cognitivos).\n\nLa autenticación es BARRERA #1 de accesibilidad en muchos sitios.",
     howToMeet: [
       "Proporciona alternativas a pruebas cognitivas (ej: autenticación biométrica)",
       "Permite copiar y pegar contraseñas",
@@ -1710,6 +1721,7 @@ wcagData.principles[3].guidelines[0].criteria.push(
     level: "AA",
     definition: "En contenido implementado usando lenguajes de marcado, los mensajes de estado pueden determinarse por software a través de función o propiedades de tal manera que pueden presentarse al usuario por tecnologías de asistencia sin recibir el foco.",
     purpose: "Asegura que los usuarios de tecnologías de asistencia son informados de cambios importantes sin interrumpir su flujo de trabajo.",
+    queSignifica: "Cuando muestres mensajes dinámicos ('Añadido al carrito', 'Guardado', 'Error'), usa ARIA live regions para que lectores de pantalla los anuncien SIN mover el foco.\n\nProblema: Mensaje aparece en pantalla pero lector NO lo anuncia porque el foco está en otro lugar.\n\nSolución - Usa roles ARIA:\n\n<div role='status' aria-live='polite'>\n  Producto añadido al carrito\n</div>\n\n<div role='alert' aria-live='assertive'>\n  Error: Formulario inválido\n</div>\n\nTipos:\n- role='status' / aria-live='polite': No urgente, espera pausa\n- role='alert' / aria-live='assertive': Urgente, interrumpe\n- aria-live='off': No anuncia\n\nCuándo usar:\n- Confirmaciones ('Guardado correctamente')\n- Errores de validación\n- Notificaciones ('Nuevo mensaje')\n- Progreso ('Cargando...')\n- Resultados de búsqueda ('5 resultados encontrados')\n\nIMPORTANTE: El contenedor debe existir ANTES y luego actualizar su contenido. No crear dinámicamente.",
     howToMeet: [
       "Usa role=\"status\" para mensajes de estado",
       "Usa role=\"alert\" para mensajes urgentes",
