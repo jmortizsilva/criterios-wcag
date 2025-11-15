@@ -289,6 +289,7 @@ wcagData.principles[0].guidelines.push({
       name: "Información y relaciones",
       level: "A",
       definition: "La información, estructura y relaciones transmitidas a través de la presentación pueden ser determinadas por software o están disponibles como texto.",
+      queSignifica: "Este es uno de los criterios más importantes y abstractos. Significa: 'No uses solo CSS para dar significado; usa el HTML correcto'.\n\nSi algo parece un encabezado (texto grande y en negrita), debe ser un <h1>, <h2>, etc. Si algo es una lista, debe usar <ul> o <ol>. Si es un grupo de campos de formulario, debe usar <fieldset>.\n\nUn lector de pantalla se basa en estas etiquetas HTML para entender la estructura de la página y navegar por ella (Ej: 'saltar al siguiente encabezado'). Si solo usas CSS para hacer que algo se vea como un encabezado, el lector de pantalla no lo reconocerá.",
       purpose: "Asegura que la información transmitida visualmente también esté disponible para tecnologías de asistencia.",
       howToMeet: [
         "Usa elementos HTML semánticos (header, nav, main, article, etc.)",
@@ -318,6 +319,7 @@ wcagData.principles[0].guidelines.push({
       name: "Secuencia significativa",
       level: "A",
       definition: "Cuando la secuencia en que se presenta el contenido afecta a su significado, se puede determinar por software una secuencia de lectura correcta.",
+      queSignifica: "El orden en que escribes el HTML importa. Aunque con CSS puedes mover elementos visualmente a cualquier posición, el código HTML debe estar en el orden lógico de lectura.\n\nPor ejemplo: si visualmente colocas el menú a la izquierda y el contenido principal a la derecha usando CSS Grid o Flexbox, en el HTML el contenido principal debería ir ANTES del menú lateral (porque es más importante).\n\nLos lectores de pantalla y navegadores sin CSS leen el contenido en el orden del HTML, no del diseño visual.",
       purpose: "Asegura que el contenido se presenta en un orden lógico cuando se lee secuencialmente.",
       howToMeet: [
         "Ordena el código HTML en el orden de lectura lógico",
@@ -342,6 +344,7 @@ wcagData.principles[0].guidelines.push({
       name: "Características sensoriales",
       level: "A",
       definition: "Las instrucciones para comprender y operar el contenido no se basan únicamente en características sensoriales de los componentes como forma, color, tamaño, ubicación visual, orientación o sonido.",
+      queSignifica: "No puedes decir cosas como 'Haz clic en el botón redondo', 'Presiona el botón verde' o 'Pulsa el botón de la derecha'.\n\nEsto excluye a personas ciegas (no ven formas/colores), con daltonismo (no distinguen colores), o que usan lectores de pantalla (no perciben ubicación visual).\n\nEn su lugar, di: 'Haz clic en el botón Enviar' o 'Presiona el botón verde de Enviar' (combinas color + texto).",
       purpose: "Asegura que las instrucciones sean comprensibles para personas que no pueden percibir ciertas características sensoriales.",
       howToMeet: [
         "No uses solo color para transmitir información",
@@ -377,6 +380,7 @@ wcagData.principles[0].guidelines.push({
       name: "Uso del color",
       level: "A",
       definition: "El color no se usa como único medio visual para transmitir información, indicar una acción, solicitar una respuesta o distinguir un elemento visual.",
+      queSignifica: "No uses SOLO el color para comunicar algo importante. Siempre combina el color con otro indicador visual (texto, icono, subrayado, negrita, etc.).\n\nEjemplos comunes:\n- Errores en formularios: no solo bordes rojos, también un icono ❌ y mensaje de error\n- Enlaces: no solo cambio de color, también subrayado\n- Gráficos: no solo líneas de diferentes colores, también diferentes estilos (sólida, punteada, guiones)\n\nBeneficia a: Personas con daltonismo, personas ciegas, usuarios de pantallas monocromáticas.",
       purpose: "Asegura que la información no se pierda para usuarios que no pueden distinguir ciertos colores.",
       howToMeet: [
         "Usa texto además de color para transmitir información",
@@ -405,6 +409,7 @@ wcagData.principles[0].guidelines.push({
       name: "Control del audio",
       level: "A",
       definition: "Si el audio en una página web suena automáticamente durante más de 3 segundos, se proporciona un mecanismo para pausar o detener el audio, o un mecanismo para controlar el volumen del audio independientemente del nivel de volumen general del sistema.",
+      queSignifica: "NO reproduzcas audio automáticamente cuando se carga una página, o si lo haces, que dure menos de 3 segundos o proporciona un botón de pausa/silenciar muy visible.\n\nRazón: Usuarios de lectores de pantalla necesitan oír su lector. Si hay audio de fondo, no pueden escuchar las instrucciones del lector.\n\nError común: Vídeos de fondo que se reproducen automáticamente con sonido.",
       purpose: "Permite a los usuarios de lectores de pantalla escuchar su lector sin interferencia de audio de fondo.",
       howToMeet: [
         "Proporciona un botón de pausa/detener para audio que se reproduce automáticamente",
@@ -443,6 +448,7 @@ wcagData.principles[1].guidelines.push({
       name: "Teclado",
       level: "A",
       definition: "Toda la funcionalidad del contenido es operable a través de una interfaz de teclado sin que se requiera una cadencia específica para cada pulsación de las teclas, excepto cuando la función interna requiere una entrada que depende del trazado de los movimientos del usuario y no solo de los puntos inicial y final.",
+      queSignifica: "TODO debe funcionar con teclado, sin necesidad de ratón. Personas con discapacidad motriz usan solo teclado (o dispositivos que simulan teclado).\n\n**Prueba básica**: Intenta usar tu sitio SIN ratón. Solo con Tab, Enter, Espacio, flechas. Si algo no funciona, incumples este criterio.\n\nErrores comunes: Menús que solo abren con hover, botones que solo responden a click (no a Enter/Espacio), contenido que requiere arrastrar sin alternativa de teclado.",
       purpose: "Permite a personas que no pueden usar un ratón acceder a toda la funcionalidad mediante teclado.",
       howToMeet: [
         "Asegura que todos los controles interactivos son accesibles con Tab",
@@ -470,6 +476,7 @@ wcagData.principles[1].guidelines.push({
       name: "Sin trampas para el foco del teclado",
       level: "A",
       definition: "Si es posible mover el foco a un componente de la página usando una interfaz de teclado, entonces el foco se puede quitar de ese componente usando solo la interfaz de teclado y, si se requiere algo más que las teclas de flecha o tabulación, se informa al usuario del método para mover el foco.",
+      queSignifica: "No puedes 'atrapar' al usuario en una parte de la página. Si el foco entra en un componente, el usuario debe poder salir con teclado.\n\nEjemplo común: Modal que se abre pero no se puede cerrar con Escape. Usuario queda atrapado en el modal.\n\nSolución: Permite cerrar modales con Escape, asegura que Tab funciona dentro y fuera de componentes.",
       purpose: "Asegura que los usuarios de teclado no queden atrapados en una sección del contenido.",
       howToMeet: [
         "Asegura que el foco puede moverse fuera de todos los componentes",
@@ -494,6 +501,7 @@ wcagData.principles[1].guidelines.push({
       name: "Atajos de teclado de caracteres",
       level: "A",
       definition: "Si se implementa un atajo de teclado en el contenido usando solo letras, signos de puntuación, números o símbolos, entonces al menos una de las siguientes afirmaciones es verdadera: Desactivar, Reasignar, Activo solo en el foco.",
+      queSignifica: "No uses atajos de UN SOLO carácter (ej: presionar 's' para buscar) que estén activos globalmente en toda la página.\n\nProblema: Usuarios de entrada por voz dicen letras/palabras que activan atajos accidentalmente.\n\nSoluciones: 1) Usa Ctrl+S en lugar de solo S, 2) Permite desactivar atajos, 3) Activa atajos solo cuando el componente tiene foco.",
       purpose: "Evita que los atajos de teclado interfieran con tecnologías de asistencia o entrada por voz.",
       howToMeet: [
         "Permite a los usuarios desactivar atajos de un solo carácter",
@@ -527,6 +535,7 @@ wcagData.principles[1].guidelines.push({
       name: "Tiempo ajustable",
       level: "A",
       definition: "Para cada límite de tiempo impuesto por el contenido, se cumple al menos uno de los siguientes casos: Apagar, Ajustar, Extender, Excepción de tiempo real, Excepción esencial, Excepción de 20 horas.",
+      queSignifica: "Si estableces un límite de tiempo (ej: sesión expira en 15 minutos, formulario se borra después de X tiempo), el usuario debe poder:\n\n1. **Apagarlo** antes de encontrarlo, O\n2. **Ajustarlo** a al menos 10x el tiempo por defecto, O\n3. **Extenderlo** fácilmente cuando está por expirar (con al menos 20 segundos de advertencia).\n\nPersonas con discapacidades cognitivas o motoras necesitan más tiempo.",
       purpose: "Permite a personas que necesitan más tiempo completar tareas sin perder su trabajo.",
       howToMeet: [
         "Permite a los usuarios desactivar límites de tiempo",
