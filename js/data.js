@@ -1109,6 +1109,7 @@ wcagData.principles[0].guidelines[2].criteria.push(
     level: "AA",
     definition: "El contenido no restringe su vista y operación a una única orientación de pantalla, como vertical u horizontal, a menos que una orientación de pantalla específica sea esencial.",
     purpose: "Permite a los usuarios ver contenido en la orientación que prefieran o necesiten.",
+    queSignifica: "NO bloquees la rotación del móvil/tablet. Tu sitio debe funcionar TANTO en vertical (portrait) como en horizontal (landscape).\n\n¿Por qué? Personas con:\n- Dispositivos montados en sillas de ruedas (orientación fija)\n- Tablets en soportes\n- Preferencia personal\n- Necesidad de magnificación (usan landscape para más ancho)\n\n...dependen de orientaciones específicas.\n\nMAL (JavaScript):\nscreen.orientation.lock('portrait'); // ¡NO!\n\nMAL (CSS):\n@media (orientation: landscape) {\n  body { display: none; } // ¡NO!\n}\n\nBIEN: Diseña con flexbox/grid que se adapte a AMBAS orientaciones.\n\nEXCEPCIÓN: Está OK bloquear si es ESENCIAL:\n- App de piano (necesita horizontal para teclas)\n- App de vista de cheque bancario\n- Juego que requiere orientación específica\n\nPero pregúntate: ¿realmente es esencial o solo más cómodo diseñarlo así?",
     howToMeet: [
       "No bloquees la orientación de pantalla con CSS o JavaScript",
       "Diseña contenido que funcione en ambas orientaciones",
@@ -1134,6 +1135,7 @@ wcagData.principles[0].guidelines[2].criteria.push(
     level: "AA",
     definition: "El propósito de cada campo de entrada que recopila información sobre el usuario puede determinarse por software cuando: el campo de entrada sirve a un propósito identificado en la sección Propósitos de entrada para componentes de interfaz de usuario; y el contenido se implementa usando tecnologías con soporte para identificar el significado esperado de los datos de entrada del formulario.",
     purpose: "Permite a los navegadores y tecnologías de asistencia autocompletar campos de formulario.",
+    queSignifica: "Usa el atributo 'autocomplete' en campos de formulario para que navegadores puedan AUTOCOMPLETAR datos del usuario. Facilita ENORMEMENTE la vida de personas con discapacidades cognitivas o motoras.\n\nEjemplo:\n<input type='text' autocomplete='name'>  ← Nombre completo\n<input type='email' autocomplete='email'>  ← Email\n<input type='tel' autocomplete='tel'>  ← Teléfono\n<input type='text' autocomplete='street-address'>  ← Dirección\n<input type='text' autocomplete='postal-code'>  ← Código postal\n\nBeneficios:\n- Personas con dislexia no tienen que reescribir\n- Personas con temblores no tienen que teclear mucho\n- Todos ahorran tiempo\n- Reduce errores de escritura\n\nLista completa de valores: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill\n\n¡NO uses autocomplete='off' sin razón! Solo desactívalo para campos sensibles (contraseñas de un solo uso, códigos de seguridad).",
     howToMeet: [
       "Usa el atributo autocomplete en campos de formulario",
       "Usa valores apropiados de autocomplete (name, email, tel, etc.)",
@@ -1160,6 +1162,7 @@ wcagData.principles[0].guidelines[3].criteria.push(
     level: "AA",
     definition: "La presentación visual de texto e imágenes de texto tiene una relación de contraste de al menos 4.5:1, excepto para: Texto grande, Incidental, Logotipos.",
     purpose: "Asegura que el texto sea legible para personas con baja visión o deficiencias de visión del color.",
+    queSignifica: "El texto debe tener SUFICIENTE CONTRASTE con su fondo. Es el criterio que MÁS sitios fallan.\n\nRequisitos:\n- Texto normal: mínimo 4.5:1\n- Texto grande (18pt o 14pt bold): mínimo 3:1\n\n¿Qué significa 4.5:1? Es un ratio matemático. Negro sobre blanco = 21:1 (perfecto). Gris claro sobre blanco = 2:1 (falla).\n\nEjemplos COMUNES que fallan:\n✗ #999 gris sobre #FFF blanco = 2.8:1 (muy común, FALLA)\n✗ #777 sobre #FFF = 4.5:1 (justo pasa)\n✓ #767676 sobre #FFF = 4.54:1 (pasa)\n✓ #595959 sobre #FFF = 7:1 (excelente)\n\nHerramientas IMPRESCINDIBLES:\n- WebAIM Contrast Checker: https://webaim.org/resources/contrastchecker/\n- Chrome DevTools (inspeccionar elemento, ver ratio de contraste)\n\nProblema #1: Texto gris sobre blanco 'porque se ve más elegante'\nProblema #2: Botones con poco contraste\nProblema #3: Placeholders con contraste insuficiente\n\nRECUERDA: Esto NO aplica a logotipos ni texto decorativo. Solo a texto que comunica información.",
     howToMeet: [
       "Usa una relación de contraste de al menos 4.5:1 para texto normal",
       "Usa una relación de contraste de al menos 3:1 para texto grande (18pt o 14pt negrita)",
@@ -1187,6 +1190,7 @@ wcagData.principles[0].guidelines[3].criteria.push(
     level: "AA",
     definition: "Excepto para subtítulos e imágenes de texto, el texto puede cambiarse de tamaño sin ayudas técnicas hasta un 200 por ciento sin pérdida de contenido o funcionalidad.",
     purpose: "Permite a personas con baja visión aumentar el tamaño del texto para leerlo.",
+    queSignifica: "El usuario debe poder hacer ZOOM al 200% (Ctrl/Cmd +) sin que tu sitio se rompa. El contenido NO debe cortarse, superponerse, o requerir scroll horizontal.\n\nMAL:\n- Texto en tamaño fijo (font-size: 16px) que no escala\n- Contenedores con width fijo que causan overflow\n- Texto que se corta porque el contenedor no crece\n\nBIEN:\n- Usa unidades relativas: em, rem, %\n- Usa max-width en lugar de width fijo\n- Diseño responsive que se adapta\n\nPrueba práctica: Presiona Ctrl/Cmd y + varias veces hasta llegar al 200%. ¿Puedes leer TODO el contenido? ¿Hay scroll horizontal? ¿Se superponen elementos?\n\nNOTA: Este criterio se refiere a hacer zoom de TEXTO (aumentar tamaño de fuente en configuración del navegador). Es diferente de 1.4.10 Reflow que se refiere a zoom de página completa.\n\nEXCEPCIÓN: Imágenes de texto y subtítulos de video no necesitan escalar (por eso usa texto real, no imágenes).",
     howToMeet: [
       "Usa unidades relativas (em, rem, %) en lugar de píxeles fijos",
       "No uses tamaños de fuente absolutos",
@@ -1217,6 +1221,7 @@ wcagData.principles[0].guidelines[3].criteria.push(
     level: "AA",
     definition: "Si las tecnologías que se están usando pueden proporcionar la presentación visual, se usa texto para transmitir información en lugar de imágenes de texto excepto para: Personalizable, Esencial.",
     purpose: "Permite a los usuarios personalizar la presentación del texto según sus necesidades.",
+    queSignifica: "NO uses IMÁGENES que contienen texto. Usa TEXTO REAL estilizado con CSS.\n\n¿Por qué es problema?\n- No se puede cambiar tamaño sin perder calidad\n- No se puede cambiar color/contraste\n- No se puede seleccionar/copiar\n- Lectores de pantalla dependen del alt text\n- Se ve pixelado en pantallas de alta resolución\n- No se puede traducir automáticamente\n\nMAL:\n<img src='titulo-con-fuente-fancy.png' alt='Bienvenidos'>\n\nBIEN:\n<h1 style='font-family: FancyFont, serif;'>Bienvenidos</h1>\n(+ usar @font-face o Google Fonts)\n\nEXCEPCIONES permitidas:\n- Logotipos (son esenciales)\n- Capturas de pantalla de texto\n- Imágenes de documentos históricos\n- Marcas registradas\n\nTecnología moderna: CSS puede hacer casi TODO (sombras, gradientes, efectos) que antes requerían imágenes. Usa text-shadow, gradients, custom fonts, etc.",
     howToMeet: [
       "Usa texto real en lugar de imágenes de texto siempre que sea posible",
       "Usa CSS para estilizar texto en lugar de crear imágenes",
@@ -1240,6 +1245,7 @@ wcagData.principles[0].guidelines[3].criteria.push(
     level: "AA",
     definition: "El contenido puede presentarse sin pérdida de información o funcionalidad, y sin requerir desplazamiento en dos dimensiones para: Contenido de desplazamiento vertical a un ancho equivalente a 320 píxeles CSS; Contenido de desplazamiento horizontal a una altura equivalente a 256 píxeles CSS.",
     purpose: "Permite a personas con baja visión ver contenido sin necesidad de desplazamiento horizontal.",
+    queSignifica: "Tu sitio debe funcionar en 320px de ancho SIN scroll horizontal. Esto simula zoom al 400% en 1280px de pantalla.\n\n¿Por qué 320px? Es el ancho de un iPhone SE. Personas con baja visión usan zoom extremo y terminan viendo el sitio en ese ancho.\n\nMAL:\n- Diseño con width mínimo de 600px → scroll horizontal\n- Tablas anchas que no se adaptan\n- Imágenes de ancho fijo que sobresalen\n- Contenido que requiere scroll en 2 direcciones (horizontal Y vertical)\n\nBIEN:\n- Diseño responsive que 'fluye' verticalmente\n- Tablas que se convierten en listas en móvil\n- Imágenes con max-width: 100%\n- Contenido que solo requiere scroll VERTICAL\n\nPrueba: Abre DevTools, ponlo en 320x568 (iPhone SE). ¿Hay scroll horizontal? FALLA.\n\nEXCEPCIÓN: Contenido que REQUIERE 2D por naturaleza (mapas, diagramas, tablas de datos complejas, hojas de cálculo, juegos).",
     howToMeet: [
       "Usa diseño responsive que se adapta a anchos pequeños",
       "Evita anchos fijos en píxeles",
@@ -1267,6 +1273,7 @@ wcagData.principles[0].guidelines[3].criteria.push(
     level: "AA",
     definition: "La presentación visual de lo siguiente tiene una relación de contraste de al menos 3:1 contra el/los color(es) adyacente(s): Componentes de interfaz de usuario, Objetos gráficos.",
     purpose: "Asegura que los controles y gráficos importantes sean visibles para personas con baja visión.",
+    queSignifica: "No solo el TEXTO necesita contraste. CONTROLES (botones, inputs) e ICONOS importantes también necesitan 3:1 de contraste contra su fondo.\\n\\nProblemas comunes:\\n✗ Botón con borde gris claro sobre blanco (no se ve el borde)\\n✗ Input con borde #DDD sobre #FFF = 1.2:1 (FALLA)\\n✗ Iconos grises que no contrastan\\n✗ Gráficos/infografías con colores similares\\n\\nBIEN:\\n✓ Borde de input con contraste 3:1 mínimo\\n✓ Botones con borde visible o fondo con contraste\\n✓ Iconos con suficiente contraste\\n✓ Gráficos con colores distinguibles\\n\\nEjemplo: Botón blanco con borde gris #999 sobre fondo blanco\\n- #999 vs #FFF = 2.8:1 → FALLA\\n- Usa #767676 (4.54:1) o más oscuro\\n\\nNOTA: Esto NO aplica a:\\n- Componentes inactivos/deshabilitados\\n- Logos\\n- Elementos que el navegador renderiza (no puedes controlar)\\n\\nUsa herramientas de contraste para verificar TODOS los elementos interactivos, no solo texto.",
     howToMeet: [
       "Usa una relación de contraste de al menos 3:1 para bordes de controles",
       "Asegura que los iconos tienen suficiente contraste",
@@ -1292,6 +1299,7 @@ wcagData.principles[0].guidelines[3].criteria.push(
     level: "AA",
     definition: "En contenido implementado usando lenguajes de marcado que soportan las siguientes propiedades de estilo de texto, no se pierde contenido o funcionalidad estableciendo todo lo siguiente y sin cambiar ninguna otra propiedad de estilo: Altura de línea (interlineado) al menos 1.5 veces el tamaño de fuente; Espaciado siguiente a párrafos al menos 2 veces el tamaño de fuente; Espaciado entre letras (tracking) al menos 0.12 veces el tamaño de fuente; Espaciado entre palabras al menos 0.16 veces el tamaño de fuente.",
     purpose: "Permite a personas con dislexia y baja visión ajustar el espaciado del texto para mejorar la legibilidad.",
+    queSignifica: "Los usuarios deben poder AUMENTAR el espaciado del texto (line-height, letter-spacing, word-spacing) sin que se rompa tu diseño.\n\nPrueba aplicando este CSS:\n* {\n  line-height: 1.5 !important;\n  letter-spacing: 0.12em !important;\n  word-spacing: 0.16em !important;\n}\np { margin-bottom: 2em !important; }\n\n¿El contenido se corta? ¿Los botones pierden texto? ¿Los menús se rompen? FALLA.\n\nProblema común:\n- height fija en botones que corta texto con más espaciado\n- Contenedores con overflow: hidden que ocultan texto expandido\n- Menús que se superponen con más espacio\n\nSolución:\n- Usa min-height en lugar de height\n- Usa padding en lugar de height fija\n- Permite que elementos crezcan\n\nBookmarklet para probar: Text Spacing Bookmarklet (buscar en Google)\n\n¿Por qué importa? Personas con dislexia leen MUCHO mejor con espaciado aumentado.",
     howToMeet: [
       "No uses alturas de contenedor fijas que corten texto",
       "Permite que el texto se expanda sin pérdida de contenido",
@@ -1317,6 +1325,7 @@ wcagData.principles[0].guidelines[3].criteria.push(
     level: "AA",
     definition: "Cuando recibir y luego quitar el hover del puntero o el foco del teclado dispara contenido adicional para volverse visible y luego oculto, se cumple lo siguiente: Descartable, Hoverable, Persistente.",
     purpose: "Asegura que el contenido emergente no interfiere con la visualización de otro contenido.",
+    queSignifica: "Si muestras contenido emergente (tooltips, submenús, popovers) al hacer hover o dar foco, debe cumplir 3 reglas:\n\n1. DESCARTABLE: Se puede cerrar con ESC sin mover el foco\n2. HOVERABLE: Puedes mover el ratón SOBRE el contenido emergente sin que desaparezca\n3. PERSISTENTE: No desaparece automáticamente hasta que quites hover/foco o lo cierres\n\nProblemas comunes:\n✗ Tooltip que desaparece al mover ratón hacia él (no hoverable)\n✗ Submenú que no se puede cerrar con ESC\n✗ Popover con timeout de 3 segundos (no persistente)\n✗ Tooltip que tapa otro contenido y no se puede quitar\n\nBIEN:\n✓ Tooltip permanece al mover ratón sobre él\n✓ ESC cierra el contenido emergente\n✓ Permanece visible mientras hover/foco esté activo\n✓ Al quitar hover/foco, desaparece\n\nEXCEPCIÓN: Si la desaparición automática es controlada por el usuario (ej: notificación que el usuario configuró para auto-ocultar).",
     howToMeet: [
       "Permite cerrar contenido emergente con Escape",
       "Permite mover el puntero sobre el contenido emergente sin que desaparezca",
@@ -1345,6 +1354,7 @@ wcagData.principles[1].guidelines[3].criteria.push(
     level: "AA",
     definition: "Se proporciona más de una vía para localizar una página web dentro de un conjunto de páginas web excepto cuando la página web es el resultado, o un paso, de un proceso.",
     purpose: "Permite a los usuarios encontrar contenido de la manera que mejor se adapte a sus necesidades.",
+    queSignifica: "Proporciona MÚLTIPLES formas de encontrar páginas en tu sitio. No solo el menú principal.\n\nMínimo 2 de estas opciones:\n1. Menú de navegación\n2. Buscador del sitio\n3. Mapa del sitio (sitemap.html)\n4. Índice/tabla de contenidos\n5. Enlaces relacionados en cada página\n6. Breadcrumbs (migas de pan)\n\n¿Por qué? Diferentes usuarios buscan de diferentes formas:\n- Algunos navegan visualmente por menús\n- Otros buscan con palabras clave\n- Otros prefieren ver estructura completa (mapa)\n- Personas con problemas cognitivos pueden necesitar múltiples estrategias\n\nEXCEPCIÓN: Pasos de un proceso (checkout, registro multi-paso) NO necesitan múltiples vías. Pero páginas de contenido normal SÍ.\n\nRecomendación: Incluye buscador + menú de navegación como mínimo. Bonus: breadcrumbs + mapa del sitio en footer.",
     howToMeet: [
       "Proporciona un menú de navegación",
       "Proporciona un mapa del sitio",
@@ -1371,6 +1381,7 @@ wcagData.principles[1].guidelines[3].criteria.push(
     level: "AA",
     definition: "Los encabezados y las etiquetas describen el tema o propósito.",
     purpose: "Ayuda a los usuarios a entender qué información contiene cada sección y formulario.",
+    queSignifica: "Los encabezados (<h1>-<h6>) y etiquetas (<label>) deben ser DESCRIPTIVOS, no genéricos.\n\nEncabezados MALOS:\n✗ 'Introducción' (en 5 páginas diferentes)\n✗ 'Más información'\n✗ 'Detalles'\n✗ 'Contenido'\n\nEncabezados BUENOS:\n✓ 'Cómo configurar autenticación de dos factores'\n✓ 'Beneficios del plan Premium'\n✓ 'Política de devoluciones en 30 días'\n\nEtiquetas MALAS:\n✗ 'Entrada 1', 'Entrada 2'\n✗ 'Campo requerido'\n✗ [campo sin etiqueta]\n\nEtiquetas BUENAS:\n✓ 'Nombre completo'\n✓ 'Correo electrónico de contacto'\n✓ 'Contraseña (mínimo 8 caracteres)'\n\nUsuarios de lectores navegan por ENCABEZADOS. Si todos dicen 'Introducción', imposible saber cuál es cuál.\n\nNOTA: Este criterio no exige que TENGAS encabezados/etiquetas (eso es nivel A), sino que si los TIENES, sean descriptivos.",
     howToMeet: [
       "Usa encabezados descriptivos que resumen el contenido de la sección",
       "Usa etiquetas de formulario claras y descriptivas",
@@ -1394,6 +1405,7 @@ wcagData.principles[1].guidelines[3].criteria.push(
     level: "AA",
     definition: "Cualquier interfaz de usuario operable por teclado tiene un modo de operación donde el indicador de foco del teclado es visible.",
     purpose: "Permite a usuarios de teclado ver qué elemento tiene el foco.",
+    queSignifica: "NUNCA NUNCA NUNCA hagas esto:\n\n* { outline: none; }\n\nEl outline (borde que aparece al presionar TAB) es ESENCIAL para usuarios de teclado. Es como apagar las luces y decir 'adivina dónde estás'.\n\nSi el outline por defecto no encaja con tu diseño, reemplázalo con uno MEJOR, no lo elimines:\n\nMAL:\nbutton:focus { outline: none; } // ¡NO!\n\nBIEN:\nbutton:focus {\n  outline: 3px solid #4A90E2;\n  outline-offset: 2px;\n}\n\nO usa la nueva propiedad :focus-visible (solo muestra outline en navegación por teclado, no por clic):\n\nbutton:focus-visible {\n  outline: 3px solid #4A90E2;\n}\n\nRequisitos del indicador de foco:\n- Debe ser VISIBLE (no invisible, no mismo color que fondo)\n- Debe tener contraste suficiente (ver 1.4.11)\n- Debe rodear o estar cerca del elemento enfocado\n\nPrueba: Navega tu sitio SOLO con TAB. ¿Siempre sabes dónde estás?",
     howToMeet: [
       "No elimines el outline predeterminado del navegador sin proporcionar un reemplazo",
       "Proporciona un indicador de foco personalizado visible",
