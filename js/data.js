@@ -807,6 +807,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "Para componentes de interfaz de usuario con etiquetas que incluyen texto o imágenes de texto, el nombre contiene el texto que se presenta visualmente.",
       purpose: "Asegura que el nombre accesible coincide con la etiqueta visible para usuarios de entrada por voz.",
+      queSignifica: "El texto VISIBLE de un botón/enlace debe coincidir con su nombre ACCESIBLE. ¿Por qué? Usuarios de control por voz (Dragon NaturallySpeaking, Voice Control) dicen lo que VEN para activar controles.\n\nEjemplo PROBLEMA:\nVisual: 'Comprar ahora'\naria-label: 'Añadir producto al carrito de compras'\n\nUsuario dice: 'Hacer clic en Comprar ahora' → NO funciona porque el nombre accesible es diferente.\n\nSOLUCIÓN: El nombre accesible debe EMPEZAR con el texto visible:\n✓ Visual: 'Comprar'\n  aria-label: 'Comprar iPhone 15 Pro'\n\n✗ Visual: 'Buscar'\n  aria-label: 'Introduzca término de búsqueda' (no contiene 'Buscar')\n\nREGLA: Si tiene texto visible, ese texto DEBE estar en el nombre accesible. Mejor aún: usa SOLO el texto visible sin aria-label extra.\n\nProblema común: Botones con iconos donde aria-label ignora el texto visible.",
       howToMeet: [
         "Usa el texto visible como parte del nombre accesible",
         "Coloca el texto visible al principio del nombre accesible",
@@ -832,6 +833,7 @@ wcagData.principles[1].guidelines.push({
       level: "A",
       definition: "La funcionalidad que puede operarse por movimiento del dispositivo o movimiento del usuario también puede operarse por componentes de interfaz de usuario y responder al movimiento puede deshabilitarse para prevenir activación accidental, excepto cuando: Interfaz soportada, Esencial.",
       purpose: "Permite a personas que no pueden realizar movimientos físicos usar la funcionalidad.",
+      queSignifica: "Si tu app se controla AGITANDO el teléfono, INCLINÁNDOLO, o con GESTOS en el aire, DEBES ofrecer botones normales también. Y debe haber opción para DESACTIVAR el control por movimiento.\n\n¿Por qué?\n- Personas en sillas de ruedas (teléfono montado)\n- Temblores involuntarios (activarían funciones sin querer)\n- Teléfonos en soportes fijos\n- Usuarios con movilidad reducida\n\nEjemplos:\n✗ Agitar para deshacer (solo) → Añade botón 'Deshacer'\n✗ Inclinar para avanzar página → Añade botones < >\n✗ Levantar para activar (proximity sensor) → Añade botón alternativo\n\nIMP: Incluye opción en Configuración: [☐] Desactivar control por movimiento\n\nEXCEPCIÓN: Si el movimiento es ESENCIAL (ej: app de nivel/burbuja, podómetro), permitido. Pero casi nunca es realmente esencial.",
       howToMeet: [
         "Proporciona controles de interfaz además de activación por movimiento",
         "Permite a los usuarios desactivar la activación por movimiento",
@@ -868,6 +870,7 @@ wcagData.principles[2].guidelines.push({
       level: "A",
       definition: "El idioma predeterminado de cada página web puede determinarse por software.",
       purpose: "Permite a los lectores de pantalla y otras tecnologías de asistencia presentar el contenido correctamente.",
+      queSignifica: "Declara el IDIOMA de tu página con el atributo 'lang' en el <html>. Parece trivial pero es CRÍTICO.\n\n¿Por qué? Los lectores de pantalla necesitan saber el idioma para:\n- Pronunciar correctamente las palabras\n- Usar el sintetizador de voz correcto\n- Aplicar las reglas fonéticas adecuadas\n\nSin lang: El lector intentará leer español con pronunciación inglesa = INCOMPRENSIBLE.\n\nEjemplo:\n<html lang='es'>  ← español\n<html lang='en'>  ← inglés\n<html lang='fr'>  ← francés\n<html lang='es-MX'>  ← español México (opcional especificar región)\n\nCódigos según ISO 639-1. Dos letras minúsculas.\n\nSi tienes secciones en OTRO idioma dentro de la página, usa lang en ese elemento: <p lang='en'>This paragraph is in English</p>\n\nSIN lang en <html> = FALLA nivel A. Fácil de arreglar.",
       howToMeet: [
         "Usa el atributo lang en el elemento html",
         "Especifica el código de idioma correcto (ej: lang=\"es\" para español)",
@@ -902,6 +905,7 @@ wcagData.principles[2].guidelines.push({
       level: "A",
       definition: "Cuando cualquier componente de interfaz de usuario recibe el foco, no inicia un cambio de contexto.",
       purpose: "Asegura que recibir el foco no cause cambios inesperados que desorienten a los usuarios.",
+      queSignifica: "Cuando un elemento recibe FOCO (con TAB o al hacer clic), NO debe pasar nada RARO. No ventanas emergentes, no cambios de página, no envío de formularios.\n\n¿Qué es 'cambio de contexto'?\n- Abrir nueva ventana/pestaña\n- Cambiar de página\n- Mover el foco a otro lugar\n- Cambiar contenido que altera el significado de la página\n\nEjemplo MAL:\ninput.addEventListener('focus', () => {\n  window.open('ayuda.html'); // ¡NO!\n});\n\nEjemplo BIEN:\nUsa 'click' o 'change', NO 'focus'\n\n¿Por qué importa? Usuarios de teclado/lectores navegan con TAB. Si cada campo que recibe foco hace algo inesperado, es CAOS. Personas con problemas cognitivos o de atención se desorientan completamente.\n\nREGLA: El foco solo debe hacer visible el elemento (outline/borde). Acciones deben requerir activación EXPLÍCITA (click, Enter, cambio de valor).",
       howToMeet: [
         "No abras nuevas ventanas automáticamente al recibir el foco",
         "No envíes formularios automáticamente al recibir el foco",
@@ -926,6 +930,7 @@ wcagData.principles[2].guidelines.push({
       level: "A",
       definition: "Cambiar la configuración de cualquier componente de interfaz de usuario no provoca automáticamente un cambio de contexto a menos que el usuario haya sido advertido del comportamiento antes de usar el componente.",
       purpose: "Previene cambios inesperados cuando los usuarios interactúan con controles.",
+      queSignifica: "NO envíes formularios o cambies de página AUTOMÁTICAMENTE cuando el usuario selecciona algo. Proporciona un botón de 'Enviar' o 'Aplicar'.\\n\\nEjemplo MAL (muy común):\\n<select onchange='window.location=this.value'>\\n  <option value='/page1'>Página 1</option>\\n  <option value='/page2'>Página 2</option>\\n</select>\\n¡Cambia de página al seleccionar! Usuarios de teclado no pueden explorar opciones sin activarlas.\\n\\nEjemplo BIEN:\\n<select>...</select>\\n<button>Ir</button>\\n\\nOtro ejemplo MAL: Filtros que se aplican automáticamente al cambiar. Usuarios con lectores pueden no darse cuenta de que el contenido cambió.\\n\\nEXCEPCIÓN: Está OK si ADVIERTES antes:\\n'Seleccionar un idioma cambiará la página automáticamente'\\n\\nREGLA: Los controles cambian VALORES. Los BOTONES cambian CONTEXTO. Sepáralos.",
       howToMeet: [
         "No envíes formularios automáticamente al seleccionar una opción",
         "Proporciona un botón de envío explícito",
@@ -962,6 +967,7 @@ wcagData.principles[2].guidelines.push({
       level: "A",
       definition: "Si se detecta automáticamente un error en la entrada de datos, el elemento erróneo se identifica y el error se describe al usuario mediante texto.",
       purpose: "Ayuda a los usuarios a identificar y corregir errores en formularios.",
+      queSignifica: "Cuando un formulario tiene ERRORES, debes decir EXACTAMENTE qué está mal y DÓNDE. No basta con poner campos en rojo.\n\nMAL:\n[Campo rojo] (solo color, sin texto)\n'Hay errores en el formulario' (no dice cuáles)\n\nBIEN:\n'El campo Email es inválido: debe contener @'\n'El campo Teléfono está vacío'\n'La contraseña debe tener al menos 8 caracteres'\n\nRequisitos:\n1. Identifica el CAMPO con error (por nombre)\n2. Describe el PROBLEMA específico\n3. Usa TEXTO (no solo color/iconos)\n4. Coloca el mensaje CERCA del campo\n5. Usa aria-invalid='true' y aria-describedby\n\nEjemplo código:\n<label>Email: <input aria-invalid='true' aria-describedby='email-error'></label>\n<span id='email-error'>Formato inválido. Ejemplo: usuario@ejemplo.com</span>\n\nBonus: Muestra un RESUMEN de errores al inicio del formulario con enlaces a cada campo erróneo.",
       howToMeet: [
         "Proporciona mensajes de error claros y específicos",
         "Identifica el campo con error mediante texto",
@@ -990,6 +996,7 @@ wcagData.principles[2].guidelines.push({
       level: "A",
       definition: "Se proporcionan etiquetas o instrucciones cuando el contenido requiere entrada de datos por parte del usuario.",
       purpose: "Ayuda a los usuarios a entender qué información se requiere y en qué formato.",
+      queSignifica: "CADA campo de formulario debe tener una ETIQUETA clara. Y si el formato es específico, explica cómo.\n\nMAL:\n[ ] (checkbox sin etiqueta)\n[_____] (campo sin indicar qué es)\nplaceholder='Nombre' (placeholder NO es etiqueta)\n\nBIEN:\n<label>Nombre completo: <input type='text'></label>\n<label>Fecha de nacimiento (DD/MM/AAAA): <input></label>\n<label>* Teléfono: <input type='tel'></label> (* = requerido)\n\nRequisitos:\n1. <label> asociado con <input> (usa 'for' o anida)\n2. Indica campos REQUERIDOS claramente (no solo con *)\n3. Explica FORMATOS esperados (fechas, teléfonos, etc.)\n4. Proporciona EJEMPLOS si es útil\n5. Agrupa campos relacionados con <fieldset> y <legend>\n\nPlaceholder NO cuenta como etiqueta porque:\n- Desaparece al escribir\n- Bajo contraste\n- No accesible a lectores en algunos casos\n\nUsa placeholder solo como hint ADICIONAL, nunca como única etiqueta.",
       howToMeet: [
         "Proporciona etiquetas claras para todos los campos de formulario",
         "Usa el elemento label asociado con inputs",
@@ -1030,6 +1037,7 @@ wcagData.principles[3].guidelines.push({
       level: "A",
       definition: "En contenido implementado usando lenguajes de marcado, los elementos tienen etiquetas de apertura y cierre completas, los elementos están anidados de acuerdo a sus especificaciones, los elementos no contienen atributos duplicados, y cualquier ID es único, excepto cuando las especificaciones permiten estas características.",
       purpose: "Asegura que el contenido puede ser procesado correctamente por navegadores y tecnologías de asistencia.",
+      queSignifica: "Tu HTML debe ser VÁLIDO. No etiquetas sin cerrar, no IDs duplicados, no atributos duplicados. Parece obvio pero muchos sitios fallan.\n\nProblemas comunes:\n✗ <div id='main'>...<div id='main'> (ID duplicado)\n✗ <input type='text' type='email'> (atributo duplicado)\n✗ <p><div></div></p> (anidación inválida)\n✗ <li>item (sin cerrar)\n✗ <br></br> (br es self-closing)\n\n¿Por qué importa? Navegadores son tolerantes y 'arreglan' HTML roto, pero tecnologías de asistencia pueden interpretarlo de forma DIFERENTE. Resultado: comportamiento impredecible.\n\nSolución: VALIDA tu HTML:\n- https://validator.w3.org/\n- Usa linter en tu editor\n- Revisa en DevTools\n\nNOTA: WCAG 2.2 relajó este criterio. Ya no es obligatorio para cumplir AA, pero sigue siendo BUENA PRÁCTICA. HTML válido = menos bugs de accesibilidad.",
       howToMeet: [
         "Valida el HTML con el validador del W3C",
         "Asegura que todas las etiquetas están correctamente cerradas",
@@ -1061,6 +1069,7 @@ wcagData.principles[3].guidelines.push({
       level: "A",
       definition: "Para todos los componentes de interfaz de usuario, el nombre y la función pueden ser determinados por software; los estados, propiedades y valores que pueden ser establecidos por el usuario pueden ser establecidos por software; y la notificación de cambios a estos elementos está disponible para las aplicaciones de usuario, incluyendo las ayudas técnicas.",
       purpose: "Asegura que las tecnologías de asistencia pueden identificar y operar controles de interfaz.",
+      queSignifica: "CADA elemento interactivo debe tener: NOMBRE (qué es), ROL (tipo de control), VALOR/ESTADO (qué hace ahora). Lectores de pantalla necesitan esta info.\n\nHTML nativo lo hace automáticamente:\n<button>Guardar</button>\n- NOMBRE: 'Guardar'\n- ROL: 'botón'\n- ESTADO: presionable\n\nProblema: Controles PERSONALIZADOS con div/span:\n<div onclick='save()'>Guardar</div> ← El lector NO sabe que es un botón\n\nSolución con ARIA:\n<div role='button' tabindex='0' aria-label='Guardar' onclick='save()'>Guardar</div>\n\nEstados dinámicos necesitan actualizarse:\n<button aria-pressed='true'>Activado</button> (toggle button)\n<div role='tab' aria-selected='true'>Inicio</div>\n<button aria-expanded='false'>Menú</button> (cambia a true al abrir)\n\nREGLA DE ORO: Usa HTML NATIVO siempre que puedas (<button>, <input>, <select>). Si DEBES usar div/span, añade role, estados ARIA, y maneja teclado.\n\nCheckea con lector de pantalla: ¿Anuncia correctamente cada control?",
       howToMeet: [
         "Usa controles HTML nativos cuando sea posible",
         "Proporciona nombres accesibles con label, aria-label o aria-labelledby",
