@@ -287,6 +287,10 @@
   font-size: 0.8em;
   transition: transform var(--transition-fast);
   color: var(--color-primary);
+  /* Ocultar para lectores de pantalla - se lee como "reproducir" */
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .section-details[open] .section-summary::before {
@@ -305,6 +309,15 @@
 .section-content {
   padding: var(--spacing-lg);
   border-top: 1px solid var(--color-border);
+}
+
+.section-heading {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin: 0 0 var(--spacing-md) 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .section-content p {

@@ -337,11 +337,19 @@ function createDetailSection(title, content, type = 'text', extraClass = '', col
     
     const summary = document.createElement('summary');
     summary.className = 'section-summary';
-    summary.textContent = title;
+    // Ocultar icono decorativo para lectores de pantalla
+    summary.setAttribute('aria-label', title);
+    summary.innerHTML = `<span aria-hidden="true"></span>${title}`;
     details.appendChild(summary);
     
     const contentWrapper = document.createElement('div');
     contentWrapper.className = 'section-content';
+    
+    // Añadir encabezado h6 dentro del contenido desplegable
+    const heading = document.createElement('h6');
+    heading.className = 'section-heading';
+    heading.textContent = title;
+    contentWrapper.appendChild(heading);
     
     if (type === 'list' && Array.isArray(content)) {
       const list = document.createElement('ul');
@@ -411,11 +419,19 @@ function createExamplesSection(ejemplos) {
   
   const summary = document.createElement('summary');
   summary.className = 'section-summary';
-  summary.textContent = 'Ejemplos de implementación';
+  // Ocultar icono decorativo para lectores de pantalla
+  summary.setAttribute('aria-label', 'Ejemplos de implementación');
+  summary.innerHTML = '<span aria-hidden="true"></span>Ejemplos de implementación';
   details.appendChild(summary);
   
   const contentWrapper = document.createElement('div');
   contentWrapper.className = 'section-content';
+  
+  // Añadir encabezado h6 dentro del contenido desplegable
+  const heading = document.createElement('h6');
+  heading.className = 'section-heading';
+  heading.textContent = 'Ejemplos de implementación';
+  contentWrapper.appendChild(heading);
   
   const examplesContainer = document.createElement('div');
   examplesContainer.className = 'examples-container';
