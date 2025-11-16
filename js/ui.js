@@ -248,27 +248,37 @@ function createCriterionDetailContent(criterion) {
   const content = document.createElement('div');
   content.className = 'detail-content';
   
-  // Definición
-  content.appendChild(createDetailSection('Definición', criterion.definition));
+  // Definición (NO colapsable - siempre visible)
+  content.appendChild(createDetailSection('Definición', criterion.definition, 'text', '', false));
   
-  // Propósito
-  content.appendChild(createDetailSection('Propósito', criterion.purpose));
-  
-  // Cómo cumplirlo
-  if (criterion.howToMeet && criterion.howToMeet.length > 0) {
-    content.appendChild(createDetailSection('Cómo cumplirlo', criterion.howToMeet, 'list'));
+  // ¿Qué significa esto? (nueva sección pedagógica - COLAPSABLE)
+  if (criterion.queSignifica) {
+    content.appendChild(createDetailSection('¿Qué significa esto?', criterion.queSignifica, 'text', 'explanation-section', true));
   }
   
-  // Técnicas suficientes
+  // Propósito (COLAPSABLE)
+  content.appendChild(createDetailSection('Propósito', criterion.purpose, 'text', '', true));
+  
+  // Cómo cumplirlo (COLAPSABLE)
+  if (criterion.howToMeet && criterion.howToMeet.length > 0) {
+    content.appendChild(createDetailSection('Cómo cumplirlo', criterion.howToMeet, 'list', '', true));
+  }
+  
+  // Ejemplos de implementación (nueva sección con código - COLAPSABLE)
+  if (criterion.ejemplos && criterion.ejemplos.length > 0) {
+    content.appendChild(createExamplesSection(criterion.ejemplos));
+  }
+  
+  // Técnicas suficientes (COLAPSABLE)
   if (criterion.sufficientTechniques && criterion.sufficientTechniques.length > 0) {
     const techniques = criterion.sufficientTechniques.map(tech => {
       const url = getTechniqueUrl(tech.id);
       return `<a href="${url}" target="_blank" rel="noopener noreferrer"><strong>${tech.id}:</strong> ${tech.description}<span class="sr-only"> (se abre en nueva ventana)</span></a>`;
     });
-    content.appendChild(createDetailSection('Técnicas suficientes', techniques, 'list'));
+    content.appendChild(createDetailSection('Técnicas suficientes', techniques, 'list', '', true));
   }
   
-  // Técnicas aconsejables
+  // Técnicas aconsejables (COLAPSABLE)
   if (criterion.advisoryTechniques && criterion.advisoryTechniques.length > 0) {
     const advisoryTechs = criterion.advisoryTechniques.map(tech => {
       if (typeof tech === 'string') {
@@ -278,25 +288,19 @@ function createCriterionDetailContent(criterion) {
         return `<a href="${url}" target="_blank" rel="noopener noreferrer"><strong>${tech.id}:</strong> ${tech.description}<span class="sr-only"> (se abre en nueva ventana)</span></a>`;
       }
     });
-    content.appendChild(createDetailSection('Técnicas aconsejables', advisoryTechs, 'list'));
+    content.appendChild(createDetailSection('Técnicas aconsejables', advisoryTechs, 'list', '', true));
   }
   
-  // Errores comunes
+  // Errores comunes (COLAPSABLE)
   if (criterion.failures && criterion.failures.length > 0) {
     const failures = criterion.failures.map(failure => {
       const url = getFailureUrl(failure.id);
       return `<a href="${url}" target="_blank" rel="noopener noreferrer"><strong>${failure.id}:</strong> ${failure.description}<span class="sr-only"> (se abre en nueva ventana)</span></a>`;
     });
-    content.appendChild(createDetailSection('Errores comunes', failures, 'list'));
+    content.appendChild(createDetailSection('Errores comunes', failures, 'list', '', true));
   }
   
-  // Recursos
-  if (criterion.resources && criterion.resources.length > 0) {
-    const resources = criterion.resources.map(resource => 
-      `<a href="${resource.url}" target="_blank" rel="noopener noreferrer">${resource.title}<span class="sr-only"> (se abre en nueva ventana)</span></a>`
-    );
-    content.appendChild(createDetailSection('Recursos', resources, 'list'));
-  }
+  // Recursos - ELIMINADA: redundante ya que todos apuntan a Understanding/HowToMeet
   
   detail.appendChild(content);
   
@@ -318,31 +322,208 @@ function createCriterionDetailContent(criterion) {
  * @param {string} title - Título de la sección
  * @param {string|Array} content - Contenido (texto o array de items)
  * @param {string} type - Tipo de contenido ('text' o 'list')
+ * @param {string} extraClass - Clase CSS adicional opcional
+ * @param {boolean} collapsible - Si la sección debe ser colapsable (por defecto true)
  * @returns {HTMLElement} Elemento de sección
  */
-function createDetailSection(title, content, type = 'text') {
+function createDetailSection(title, content, type = 'text', extraClass = '', collapsible = true) {
   const section = document.createElement('section');
-  section.className = 'detail-section';
+  section.className = `detail-section ${extraClass}`.trim();
   
-  const heading = document.createElement('h6');
-  heading.textContent = title;
-  section.appendChild(heading);
-  
-  if (type === 'list' && Array.isArray(content)) {
-    const list = document.createElement('ul');
-    content.forEach(item => {
-      const li = document.createElement('li');
-      li.innerHTML = item;
-      list.appendChild(li);
-    });
-    section.appendChild(list);
+  // Si es colapsable, usar <details>
+  if (collapsible) {
+    const details = document.createElement('details');
+    details.className = 'section-details';
+    
+    const summary = document.createElement('summary');
+    summary.className = 'section-summary';
+    summary.textContent = title;
+    details.appendChild(summary);
+    
+    const contentWrapper = document.createElement('div');
+    contentWrapper.className = 'section-content';
+    
+    if (type === 'list' && Array.isArray(content)) {
+      const list = document.createElement('ul');
+      content.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = item;
+        list.appendChild(li);
+      });
+      contentWrapper.appendChild(list);
+    } else {
+      const p = document.createElement('p');
+      // Preservar saltos de línea convirtiendo \n en <br>
+      if (typeof content === 'string' && content.includes('\n')) {
+        // Sanitizar contenido para evitar inyección HTML pero preservar formato
+        const sanitized = content
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .split('\n')
+          .map(line => line.trim())
+          .filter(line => line.length > 0)
+          .join('<br><br>');
+        p.innerHTML = sanitized;
+      } else {
+        p.textContent = content;
+      }
+      contentWrapper.appendChild(p);
+    }
+    
+    details.appendChild(contentWrapper);
+    section.appendChild(details);
   } else {
-    const p = document.createElement('p');
-    p.textContent = content;
-    section.appendChild(p);
+    // Sección no colapsable (para Definición)
+    const heading = document.createElement('h6');
+    heading.textContent = title;
+    section.appendChild(heading);
+    
+    if (type === 'list' && Array.isArray(content)) {
+      const list = document.createElement('ul');
+      content.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = item;
+        list.appendChild(li);
+      });
+      section.appendChild(list);
+    } else {
+      const p = document.createElement('p');
+      p.textContent = content;
+      section.appendChild(p);
+    }
   }
   
   return section;
+}
+
+/**
+ * Crea la sección de ejemplos de implementación con código
+ * @param {Array} ejemplos - Array de ejemplos con tipo, titulo, codigo y explicacion
+ * @returns {HTMLElement} Elemento de sección de ejemplos
+ */
+function createExamplesSection(ejemplos) {
+  const section = document.createElement('section');
+  section.className = 'detail-section examples-section';
+  
+  // Hacer la sección colapsable
+  const details = document.createElement('details');
+  details.className = 'section-details';
+  
+  const summary = document.createElement('summary');
+  summary.className = 'section-summary';
+  summary.textContent = 'Ejemplos de implementación';
+  details.appendChild(summary);
+  
+  const contentWrapper = document.createElement('div');
+  contentWrapper.className = 'section-content';
+  
+  const examplesContainer = document.createElement('div');
+  examplesContainer.className = 'examples-container';
+  
+  ejemplos.forEach((ejemplo, index) => {
+    const exampleCard = document.createElement('div');
+    exampleCard.className = `example-card example-${ejemplo.tipo}`;
+    
+    // Título del ejemplo con badge de tipo
+    const exampleHeader = document.createElement('div');
+    exampleHeader.className = 'example-header';
+    
+    const exampleTitle = document.createElement('h6');
+    exampleTitle.className = 'example-title';
+    exampleTitle.textContent = ejemplo.titulo;
+    exampleHeader.appendChild(exampleTitle);
+    
+    const typeBadge = document.createElement('span');
+    typeBadge.className = `example-badge badge-${ejemplo.tipo}`;
+    typeBadge.textContent = ejemplo.tipo === 'incorrecto' ? '✗ Incorrecto' : 
+                            ejemplo.tipo === 'correcto' ? '✓ Correcto' : 
+                            '💡 Recomendación';
+    typeBadge.setAttribute('aria-label', `Ejemplo ${ejemplo.tipo}`);
+    exampleHeader.appendChild(typeBadge);
+    
+    exampleCard.appendChild(exampleHeader);
+    
+    // Bloque de código
+    const codeBlock = document.createElement('div');
+    codeBlock.className = 'code-block';
+    
+    const pre = document.createElement('pre');
+    const code = document.createElement('code');
+    code.className = 'language-html'; // Clase para syntax highlighting futuro
+    code.textContent = ejemplo.codigo;
+    pre.appendChild(code);
+    codeBlock.appendChild(pre);
+    
+    // Botón copiar (preparado para funcionalidad futura)
+    const copyButton = document.createElement('button');
+    copyButton.className = 'copy-button';
+    copyButton.textContent = 'Copiar';
+    copyButton.setAttribute('aria-label', `Copiar código del ejemplo ${index + 1}`);
+    copyButton.onclick = () => copyCodeToClipboard(ejemplo.codigo, copyButton);
+    codeBlock.appendChild(copyButton);
+    
+    exampleCard.appendChild(codeBlock);
+    
+    // Explicación
+    if (ejemplo.explicacion) {
+      const explanation = document.createElement('p');
+      explanation.className = 'example-explanation';
+      explanation.textContent = ejemplo.explicacion;
+      exampleCard.appendChild(explanation);
+    }
+    
+    examplesContainer.appendChild(exampleCard);
+  });
+  
+  contentWrapper.appendChild(examplesContainer);
+  details.appendChild(contentWrapper);
+  section.appendChild(details);
+  return section;
+}
+
+/**
+ * Copia código al portapapeles
+ * @param {string} code - Código a copiar
+ * @param {HTMLElement} button - Botón que activó la acción
+ */
+function copyCodeToClipboard(code, button) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code)
+      .then(() => {
+        const originalText = button.textContent;
+        button.textContent = '✓ Copiado';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      })
+      .catch(err => {
+        console.error('Error al copiar:', err);
+        button.textContent = '✗ Error';
+        setTimeout(() => {
+          button.textContent = 'Copiar';
+        }, 2000);
+      });
+  } else {
+    // Fallback para navegadores antiguos
+    const textArea = document.createElement('textarea');
+    textArea.value = code;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand('copy');
+      button.textContent = '✓ Copiado';
+      setTimeout(() => {
+        button.textContent = 'Copiar';
+      }, 2000);
+    } catch (err) {
+      console.error('Error al copiar:', err);
+    }
+    document.body.removeChild(textArea);
+  }
 }
 
 /**

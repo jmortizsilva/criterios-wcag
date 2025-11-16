@@ -246,6 +246,89 @@
   outline-offset: var(--focus-outline-offset);
 }
 
+/* ========== COLLAPSIBLE SECTIONS ========== */
+.section-details {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+}
+
+.section-details[open] {
+  background-color: var(--color-bg-primary);
+}
+
+.section-summary {
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background-color: transparent;
+  transition: background-color var(--transition-fast);
+  min-height: var(--touch-target-min);
+}
+
+.section-summary::-webkit-details-marker {
+  display: none;
+}
+
+.section-summary::before {
+  content: '▶';
+  display: inline-block;
+  font-size: 0.8em;
+  transition: transform var(--transition-fast);
+  color: var(--color-primary);
+}
+
+.section-details[open] .section-summary::before {
+  transform: rotate(90deg);
+}
+
+.section-summary:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.section-summary:focus {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--color-focus-outline);
+  outline-offset: calc(var(--focus-outline-offset) * -1);
+}
+
+.section-content {
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.section-content p {
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+  white-space: pre-wrap; /* Preservar espacios y saltos de línea */
+  word-wrap: break-word;
+}
+
+.section-content ul {
+  list-style: disc;
+  padding-left: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+}
+
+.section-content li {
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+}
+
 /* ========== BUTTONS ========== */
 .btn {
   display: inline-flex;
@@ -405,4 +488,175 @@
   justify-content: center;
   align-items: center;
   padding: var(--spacing-2xl);
+}
+
+/* ========== EXPLANATION SECTION ========== */
+.explanation-section {
+  background-color: var(--color-primary-lighter);
+  border-left: 4px solid var(--color-primary);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  margin-top: var(--spacing-md);
+}
+
+.explanation-section h6 {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-md);
+}
+
+.explanation-section p {
+  color: var(--color-text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ========== EXAMPLES SECTION ========== */
+.examples-section {
+  margin-top: var(--spacing-xl);
+}
+
+.examples-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-md);
+}
+
+.example-card {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+}
+
+.example-card.example-incorrecto {
+  border-left: 4px solid var(--color-error);
+}
+
+.example-card.example-correcto {
+  border-left: 4px solid var(--color-success);
+}
+
+.example-card.example-advisory {
+  border-left: 4px solid var(--color-warning);
+}
+
+.example-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-bg-secondary);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.example-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.example-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.badge-incorrecto {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.badge-correcto {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge-advisory {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.code-block {
+  position: relative;
+  background-color: #f5f5f5;
+  padding: var(--spacing-md);
+}
+
+.code-block pre {
+  margin: 0;
+  overflow-x: auto;
+  background-color: transparent;
+}
+
+.code-block code {
+  display: block;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: #333;
+  white-space: pre;
+  word-wrap: normal;
+}
+
+.copy-button {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-bg-primary);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.copy-button:hover {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.copy-button:focus {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--color-focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.copy-button.copied {
+  background-color: var(--color-success);
+  color: white;
+  border-color: var(--color-success);
+}
+
+.example-explanation {
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+  background-color: var(--color-bg-secondary);
+  font-style: italic;
+}
+
+/* Responsive para ejemplos */
+@media (max-width: 768px) {
+  .code-block code {
+    font-size: var(--font-size-xs);
+  }
+  
+  .copy-button {
+    position: static;
+    display: block;
+    width: 100%;
+    margin-top: var(--spacing-sm);
+  }
 }

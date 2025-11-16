@@ -259,21 +259,44 @@
   max-width: var(--container-max-width);
   margin: 0 auto;
   padding: 0 var(--container-padding-mobile);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
 }
 
 @media (min-width: 768px) {
   .footer-content {
     padding: 0 var(--container-padding-desktop);
+    flex-direction: row;
+    justify-content: space-between;
   }
 }
 
-.about-section h2 {
+.about-section,
+.resources-section {
+  flex: 1;
+}
+
+.about-section h2,
+.resources-section h2 {
   font-size: var(--font-size-xl);
   margin-bottom: var(--spacing-md);
 }
 
-.about-section p {
+.about-section p,
+.resources-section p {
   margin-bottom: var(--spacing-md);
+  line-height: var(--line-height-relaxed);
+}
+
+.resources-section ul {
+  list-style: disc;
+  padding-left: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.resources-section li {
+  margin-bottom: var(--spacing-sm);
   line-height: var(--line-height-relaxed);
 }
 
